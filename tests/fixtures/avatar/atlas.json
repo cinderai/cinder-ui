@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "size": [
+  360,
+  480
+ ],
+ "base": "base.png",
+ "anchor": [
+  180,
+  290
+ ],
+ "mouth": {
+  "rect": [
+   155,
+   230,
+   50,
+   28
+  ],
+  "feather": 4,
+  "visemes": {
+   "closed": "mouth_closed.png",
+   "a": "mouth_a.png",
+   "i": "mouth_i.png",
+   "o": "mouth_o.png",
+   "e": "mouth_e.png",
+   "smile": "mouth_smile.png",
+   "sad": "mouth_sad.png",
+   "laugh": "mouth_laugh.png"
+  },
+  "mask": "mouth_mask.png"
+ },
+ "eyes": {
+  "rects": {
+   "left": [
+    120,
+    170,
+    44,
+    26
+   ],
+   "right": [
+    196,
+    170,
+    44,
+    26
+   ]
+  },
+  "feather": 3,
+  "split": true,
+  "states": {
+   "open": {
+    "left": "eye_open_l.png",
+    "right": "eye_open_r.png"
+   },
+   "half": {
+    "left": "eye_half_l.png",
+    "right": "eye_half_r.png"
+   },
+   "closed": {
+    "left": "eye_closed_l.png",
+    "right": "eye_closed_r.png"
+   },
+   "wide": {
+    "left": "eye_wide_l.png",
+    "right": "eye_wide_r.png"
+   },
+   "happy": {
+    "left": "eye_happy_l.png",
+    "right": "eye_happy_r.png"
+   },
+   "sad": {
+    "left": "eye_sad_l.png",
+    "right": "eye_sad_r.png"
+   }
+  },
+  "mask": "eyes_mask.png"
+ },
+ "blush": {
+  "rect": [
+   110,
+   200,
+   140,
+   24
+  ],
+  "file": "blush.png"
+ },
+ "ears": {
+  "left": {
+   "poly": [
+    [
+     100,
+     130
+    ],
+    [
+     110,
+     40
+    ],
+    [
+     160,
+     100
+    ]
+   ],
+   "pivot": [
+    130,
+    115
+   ]
+  },
+  "right": {
+   "poly": [
+    [
+     200,
+     100
+    ],
+    [
+     250,
+     40
+    ],
+    [
+     260,
+     130
+    ]
+   ],
+   "pivot": [
+    230,
+    115
+   ]
+  }
+ },
+ "tail": {
+  "poly": [
+   [
+    250,
+    330
+   ],
+   [
+    330,
+    250
+   ],
+   [
+    345,
+    160
+   ],
+   [
+    320,
+    150
+   ],
+   [
+    300,
+    240
+   ],
+   [
+    240,
+    310
+   ]
+  ],
+  "pivot": [
+   245,
+   320
+  ],
+  "segments": 4
+ },
+ "hair": {
+  "poly": [
+   [
+    85,
+    140
+   ],
+   [
+    275,
+    140
+   ],
+   [
+    275,
+    80
+   ],
+   [
+    85,
+    80
+   ]
+  ],
+  "pivot": [
+   180,
+   90
+  ]
+ }
+}

@@ -1,0 +1,585 @@
+{
+ "source": "/srv/cinder/tmp/avatar/cand4/seed223_clean.png",
+ "seed": 223,
+ "fixes": [],
+ "anchor": [
+  448,
+  660
+ ],
+ "mouth": {
+  "rect": [
+   396,
+   560,
+   104,
+   72
+  ],
+  "feather": 10,
+  "files": {
+   "closed": "mouth_closed.png",
+   "a": "mouth_a.png",
+   "i": "mouth_i.png",
+   "o": "mouth_o.png",
+   "e": "mouth_e.png",
+   "smile": "mouth_smile.png",
+   "sad": "mouth_sad.png",
+   "laugh": "mouth_laugh.png"
+  },
+  "variants": {
+   "closed": null,
+   "a": {
+    "prompt": "open mouth, saying ah, fang",
+    "strength": 1.0,
+    "seeds": [
+     101,
+     202
+    ]
+   },
+   "i": {
+    "prompt": "grin, clenched teeth, showing teeth, fang",
+    "strength": 1.0,
+    "seeds": [
+     101,
+     202
+    ]
+   },
+   "o": {
+    "prompt": "open mouth, :o, small round open mouth",
+    "strength": 1.0,
+    "seeds": [
+     101,
+     202
+    ]
+   },
+   "e": {
+    "prompt": "open mouth, talking, fang",
+    "strength": 1.0,
+    "seeds": [
+     101,
+     202
+    ]
+   },
+   "smile": {
+    "prompt": "smile, closed mouth, :3, fang",
+    "strength": 1.0,
+    "seeds": [
+     101,
+     202
+    ]
+   },
+   "sad": {
+    "prompt": "frown, sad, closed mouth, pout",
+    "strength": 1.0,
+    "seeds": [
+     101,
+     202
+    ],
+    "negative": "smile"
+   },
+   "laugh": {
+    "prompt": "laughing, wide open mouth, :D, fang, happy",
+    "strength": 1.0,
+    "seeds": [
+     101,
+     202
+    ]
+   }
+  },
+  "lora": 0.0
+ },
+ "eyes": {
+  "rect": [
+   296,
+   412,
+   300,
+   124
+  ],
+  "rects": {
+   "left": [
+    296,
+    412,
+    150,
+    124
+   ],
+   "right": [
+    446,
+    412,
+    150,
+    124
+   ]
+  },
+  "feather": 12,
+  "files": {
+   "open": "eyes_open.png",
+   "half": "eyes_half.png",
+   "closed": "eyes_closed.png",
+   "wide": "eyes_wide.png",
+   "happy": "eyes_happy.png",
+   "sad": "eyes_sad.png"
+  },
+  "variants": {
+   "open": null,
+   "half": {
+    "prompt": "half-closed eyes, sleepy, bored, amber eyes, simple smooth iris, soft round pupil",
+    "strength": 1.0,
+    "seeds": [
+     101,
+     202
+    ],
+    "negative": "flame iris, fire in eyes, glowing eyes, sharp slit pupils, tears, tear streaks"
+   },
+   "closed": {
+    "prompt": "closed eyes, eyes closed, sleeping, peaceful",
+    "strength": 1.0,
+    "seeds": [
+     7,
+     13,
+     29
+    ],
+    "negative": "open eyes, pupils, iris, amber eyes, slit pupils, eyeball",
+    "cfg": 9.0
+   },
+   "wide": {
+    "prompt": "wide-eyed, surprised, constricted pupils, amber eyes, simple smooth iris, soft round pupil",
+    "strength": 1.0,
+    "seeds": [
+     101,
+     202
+    ],
+    "negative": "flame iris, fire in eyes, glowing eyes, sharp slit pupils, tears, tear streaks"
+   },
+   "happy": {
+    "prompt": "^_^, closed eyes, happy, smiling eyes, upward arched eyes",
+    "strength": 1.0,
+    "seeds": [
+     7,
+     13,
+     29
+    ],
+    "negative": "open eyes, pupils, iris, amber eyes, slit pupils, eyeball",
+    "cfg": 9.0
+   },
+   "sad": {
+    "prompt": "sad, worried, upturned eyebrows, downcast eyes, looking down, amber eyes, simple smooth iris, soft round pupil",
+    "strength": 1.0,
+    "seeds": [
+     31,
+     47,
+     59
+    ],
+    "cfg": 8.0,
+    "negative": "flame iris, fire in eyes, glowing eyes, sharp slit pupils, tears, tear streaks, crying, teardrop"
+   }
+  },
+  "lora": 0.0,
+  "mask": {
+   "feather": 1.2,
+   "strand_width": 6,
+   "lash_top": 55,
+   "sockets": [
+    [
+     [
+      28,
+      36
+     ],
+     [
+      50,
+      30
+     ],
+     [
+      80,
+      32
+     ],
+     [
+      100,
+      38
+     ],
+     [
+      106,
+      52
+     ],
+     [
+      110,
+      70
+     ],
+     [
+      104,
+      92
+     ],
+     [
+      95,
+      104
+     ],
+     [
+      70,
+      111
+     ],
+     [
+      45,
+      107
+     ],
+     [
+      32,
+      96
+     ],
+     [
+      25,
+      70
+     ],
+     [
+      24,
+      48
+     ]
+    ],
+    [
+     [
+      205,
+      40
+     ],
+     [
+      230,
+      33
+     ],
+     [
+      260,
+      32
+     ],
+     [
+      282,
+      38
+     ],
+     [
+      288,
+      55
+     ],
+     [
+      283,
+      80
+     ],
+     [
+      272,
+      98
+     ],
+     [
+      245,
+      109
+     ],
+     [
+      215,
+      107
+     ],
+     [
+      204,
+      96
+     ],
+     [
+      201,
+      80
+     ],
+     [
+      199,
+      60
+     ]
+    ]
+   ],
+   "strands": [],
+   "hair": [],
+   "happy_arcs": [
+    [
+     66,
+     74,
+     38,
+     16
+    ],
+    [
+     244,
+     74,
+     38,
+     16
+    ]
+   ]
+  }
+ },
+ "blush": {
+  "rect": [
+   300,
+   530,
+   300,
+   64
+  ],
+  "feather": 16,
+  "files": {
+   "on": "blush.png"
+  },
+  "variants": {
+   "on": {
+    "prompt": "blush, blushing, red cheeks, embarrassed",
+    "strength": 0.6,
+    "seeds": [
+     101,
+     202
+    ]
+   }
+  },
+  "lora": 0.0
+ },
+ "picks": {
+  "mouth_a": 101,
+  "mouth_i": 202,
+  "mouth_o": 101,
+  "mouth_e": 101,
+  "mouth_smile": 202,
+  "mouth_sad": 101,
+  "mouth_laugh": 101,
+  "eyes_half": 202,
+  "eyes_closed": 29,
+  "eyes_wide": 101,
+  "eyes_happy": 29,
+  "eyes_sad": 31,
+  "blush_on": 101
+ },
+ "ears": {
+  "left": {
+   "poly": [
+    [
+     145,
+     25
+    ],
+    [
+     160,
+     90
+    ],
+    [
+     190,
+     200
+    ],
+    [
+     215,
+     300
+    ],
+    [
+     250,
+     292
+    ],
+    [
+     300,
+     230
+    ],
+    [
+     352,
+     168
+    ],
+    [
+     300,
+     120
+    ],
+    [
+     220,
+     60
+    ]
+   ],
+   "pivot": [
+    240,
+    285
+   ]
+  },
+  "right": {
+   "poly": [
+    [
+     751,
+     25
+    ],
+    [
+     736,
+     90
+    ],
+    [
+     706,
+     200
+    ],
+    [
+     681,
+     300
+    ],
+    [
+     646,
+     292
+    ],
+    [
+     596,
+     230
+    ],
+    [
+     544,
+     168
+    ],
+    [
+     596,
+     120
+    ],
+    [
+     676,
+     60
+    ]
+   ],
+   "pivot": [
+    656,
+    285
+   ]
+  }
+ },
+ "tail": {
+  "poly": [
+   [
+    100,
+    725
+   ],
+   [
+    175,
+    735
+   ],
+   [
+    160,
+    790
+   ],
+   [
+    100,
+    880
+   ],
+   [
+    75,
+    1000
+   ],
+   [
+    60,
+    1100
+   ],
+   [
+    0,
+    1100
+   ],
+   [
+    0,
+    900
+   ],
+   [
+    40,
+    800
+   ]
+  ],
+  "pivot": [
+   30,
+   1090
+  ],
+  "segments": 4,
+  "tip": [
+   150,
+   740
+  ]
+ },
+ "hair": {
+  "poly": [
+   [
+    95,
+    560
+   ],
+   [
+    180,
+    330
+   ],
+   [
+    300,
+    210
+   ],
+   [
+    450,
+    180
+   ],
+   [
+    600,
+    215
+   ],
+   [
+    720,
+    330
+   ],
+   [
+    790,
+    520
+   ],
+   [
+    810,
+    650
+   ],
+   [
+    760,
+    720
+   ],
+   [
+    620,
+    700
+   ],
+   [
+    600,
+    560
+   ],
+   [
+    300,
+    560
+   ],
+   [
+    290,
+    700
+   ],
+   [
+    130,
+    720
+   ],
+   [
+    80,
+    640
+   ]
+  ],
+  "pivot": [
+   450,
+   200
+  ],
+  "exclude": [
+   [
+    300,
+    420
+   ],
+   [
+    400,
+    400
+   ],
+   [
+    500,
+    400
+   ],
+   [
+    600,
+    420
+   ],
+   [
+    620,
+    560
+   ],
+   [
+    540,
+    650
+   ],
+   [
+    450,
+    670
+   ],
+   [
+    360,
+    650
+   ],
+   [
+    290,
+    560
+   ]
+  ]
+ }
+}

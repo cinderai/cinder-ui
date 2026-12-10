@@ -1,0 +1,18 @@
+[Unit]
+Description=Cinder image server
+After=network-online.target
+
+[Service]
+User=ned
+WorkingDirectory=/srv/cinder/app/services
+EnvironmentFile=/srv/cinder/app/cinder.env
+Environment=HF_HOME=/srv/cinder/hf
+Environment=PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+Environment=IMAGE_CHECKPOINT=/srv/cinder/checkpoints/animagine-xl-4.0.safetensors
+Environment=WHISPER_MODEL=small
+ExecStart=/srv/cinder/venv-services/bin/uvicorn image_server:app --host 127.0.0.1 --port 7870
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cinder watch selftest</title>
+<style nonce="__NONCE__">body{background:#0e1014;color:#e6e8ee;font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px}li.ok{color:#3ecf8e}li.bad{color:#ff6b6b}button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #262b36;background:#1c2029;color:#e6e8ee;font:inherit}canvas{background:#000;max-width:100%}</style>
+</head>
+<body data-base="__BASE__" data-csrf="__CSRF__">
+<h1>Cinder watch selftest</h1>
+<p>Drives the real endpoints with drawn frames, no screen or camera needed. It only works while you are on the watch list and watching is on. It starts a session, sends a few frames, reads back what she sees, and stops.</p>
+<button id="run">Run</button>
+<canvas id="c" width="640" height="360"></canvas>
+<ul id="out"></ul>
+<script nonce="__NONCE__">
+(function(){
+"use strict";
+var base=document.body.dataset.base,csrf=document.body.dataset.csrf;
+function $(id){return document.getElementById(id)}
+function line(ok,text){var li=document.createElement("li");li.className=ok?"ok":"bad";li.textContent=(ok?"pass: ":"fail: ")+text;$("out").appendChild(li)}
+function call(method,path,body,extra){
+  var h={"Content-Type":"application/json","X-Cinder-Ask":"1","X-Cinder-Csrf":csrf};
+  Object.keys(extra||{}).forEach(function(k){h[k]=extra[k]});
+  return fetch(base+path,{method:method,credentials:"same-origin",cache:"no-store",headers:method==="GET"?undefined:h,body:method==="GET"?undefined:JSON.stringify(body||{})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {status:r.status,body:j}})})
+}
+function frame(n){
+  var c=$("c"),g=c.getContext("2d");
+  g.fillStyle="hsl("+(n*70%360)+",60%,30%)";g.fillRect(0,0,c.width,c.height);
+  g.fillStyle="#fff";g.font="40px sans-serif";g.fillText("selftest frame "+n,40,180);
+  g.fillRect(40+n*60,240,80,40);
+  return c.toDataURL("image/jpeg",0.6).split(",")[1];
+}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+$("run").addEventListener("click",async function(){
+  $("out").textContent="";
+  var s=await call("POST","/api/start",{kind:"screen",consent:false});
+  line(s.status===400,"start without consent is refused ("+s.status+")");
+  s=await call("POST","/api/start",{kind:"screen",consent:true});
+  line(s.status===200&&!!s.body.token,"start with consent ("+s.status+")");
+  if(s.status!==200)return;
+  var sid=s.body.sid,tok=s.body.token;
+  var bad=await call("POST","/api/frame",{sid:sid,frame:frame(0)},{"X-Watch-Token":"wrong"});
+  line(bad.status===403,"wrong token is refused ("+bad.status+")");
+  var junk=await call("POST","/api/frame",{sid:sid,frame:btoa("not a jpeg")},{"X-Watch-Token":tok});
+  line(junk.status===400,"non-jpeg is refused ("+junk.status+")");
+  for(var i=1;i<=3;i++){
+    var f=await call("POST","/api/frame",{sid:sid,frame:frame(i)},{"X-Watch-Token":tok});
+    line(f.status===200,"frame "+i+" accepted ("+f.status+")");
+    await wait(1800);
+  }
+  var fast1=await call("POST","/api/frame",{sid:sid,frame:frame(4)},{"X-Watch-Token":tok});
+  var fast2=await call("POST","/api/frame",{sid:sid,frame:frame(5)},{"X-Watch-Token":tok});
+  line(fast1.status===200&&fast2.status===429,"fast frames are rate limited ("+fast1.status+", "+fast2.status+")");
+  var m=await call("GET","/api/mine?sid="+sid);
+  line(m.status===200&&m.body.frames>=3,"status shows "+(m.body.frames||0)+" frames and sees "+JSON.stringify(m.body.seeing||[]));
+  var st=await call("POST","/api/stop",{sid:sid});
+  line(st.status===200&&st.body.stopped===1,"stop works");
+  var gone=await call("GET","/api/mine?sid="+sid);
+  line(gone.status===404,"session is gone after stop ("+gone.status+")");
+});
+})();
+</script>
+</body>
+</html>

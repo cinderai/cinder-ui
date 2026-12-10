@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1014">
+<meta name="robots" content="noindex">
+<title>Cinder watch</title>
+<style nonce="__NONCE__">__CSS__</style>
+</head>
+<body data-base="__BASE__" data-csrf="__CSRF__">
+<div id="live" class="live" hidden><span class="dot"></span><b id="live-text">Cinder is watching your screen</b><button id="stop-top" class="stop">Stop</button></div>
+<header><h1>Cinder watch</h1><span id="who" class="dim"></span></header>
+<main>
+<section id="blocked" hidden><h2>Not available</h2><p id="blocked-text"></p></section>
+<section id="setup" hidden>
+<h2>Let Cinder watch</h2>
+<p>You can share your screen or your camera with Cinder. A few seconds apart, your browser sends her one small still picture. She reads it with a vision model on her own computer and keeps a short text note of what she sees, so she can chat about it in voice or text.</p>
+<ul class="terms">
+<li>Pictures are only held in memory for a few seconds. They are never saved to disk, never posted, never sent anywhere else and never used for training.</li>
+<li>Only the short text note of what she sees stays, and only while you share. It goes away when you stop.</li>
+<li>She is told not to read out passwords, keys or private messages, and to never describe sexual content. Still, close anything private before you share, she can make mistakes.</li>
+<li>Sharing stops by itself after a couple of minutes of silence, or when you press Stop, or when the owner switches it off.</li>
+</ul>
+<label class="check"><input type="checkbox" id="consent"> I understand and I agree to share this with Cinder</label>
+<div class="row"><button class="go" id="go-screen" disabled>Share my screen</button><button class="go" id="go-camera" disabled>Share my camera</button></div>
+<p id="phone-note" class="dim" hidden></p>
+<p id="vision-warn" class="dim" hidden>Heads up: she has no vision model set up yet, so she can not see anything for now.</p>
+</section>
+<section id="running" hidden>
+<h2>Sharing</h2>
+<p id="status" class="dim"></p>
+<video id="preview" muted playsinline></video>
+<div class="row"><button class="stop" id="stop">Stop sharing</button></div>
+<h2>What she sees right now</h2>
+<ul id="seeing" class="seeing"></ul>
+</section>
+<p id="toast" hidden></p>
+</main>
+<script nonce="__NONCE__">__JS__</script>
+</body>
+</html>

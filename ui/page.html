@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1014">
+<title>Cinder</title>
+<style nonce="__NONCE__">__CSS__</style>
+</head>
+<body data-base="__BASE__" data-csrf="__CSRF__">
+<header>
+<div class="bar1">
+<div class="brand"><h1>Cinder</h1></div>
+<div id="strip"></div>
+<span id="seen">loading</span>
+</div>
+<nav id="tabs" role="tablist"></nav>
+</header>
+<main>
+
+<div class="tab" id="t-overview" hidden>
+<section class="wide"><div class="stats" id="ov-stats"></div></section>
+<section><h2>VRAM, last 30 min</h2><div id="ov-vram"></div><div id="ov-spark"></div></section>
+<section><h2>Services</h2><div class="scroll"><table id="ov-services"></table></div></section>
+<section><h2>Switches</h2><dl id="ov-switches"></dl></section>
+<section class="wide"><h2>Decisions per hour, last 24 h</h2><div id="ov-hours"></div><div class="legend" id="ov-legend"></div></section>
+<section><h2>Busiest channels</h2><div class="scroll"><table id="ov-busy"></table></div></section>
+<section><h2>Last LLM call</h2><dl id="ov-llm"></dl></section>
+<section><h2>Bot</h2><dl id="ov-bot"></dl></section>
+</div>
+
+<div class="tab" id="t-chat" hidden>
+<section class="wide"><h2>Send as Cinder</h2>
+<div class="row"><select id="ch-channel" class="grow" aria-label="channel"></select><input type="text" id="ch-reply" placeholder="reply to message id (optional)" inputmode="numeric" class="grow"></div>
+<div class="drop"><textarea id="ch-text" maxlength="1900" placeholder="type @name for mentions"></textarea><div class="suggest" id="ch-suggest" hidden></div></div>
+<div class="row"><button class="go" id="ch-send">Send</button><button id="ch-typing">Typing...</button><span class="dim" id="ch-count">0 / 1900</span></div>
+</section>
+<section><h2>Steer her next turn</h2>
+<textarea id="st-hint" maxlength="500" placeholder="what she should respond to or bring up"></textarea>
+<div class="row"><label class="check"><input type="checkbox" id="st-now"> make her talk now</label><button class="go" id="st-go">Steer</button></div>
+<div id="st-pending"></div>
+</section>
+<section><h2>React to a message</h2>
+<div class="row"><input type="text" id="re-id" placeholder="message id" inputmode="numeric" class="grow"><input type="text" id="re-emoji" placeholder="emoji" maxlength="64"></div>
+<div class="row"><button id="re-go">React in selected channel</button></div>
+</section>
+<section class="wide"><h2>What she said lately</h2><div class="feed tall" id="ch-sent"></div></section>
+<section class="wide"><h2>Recent decisions</h2><div class="scroll tall"><table id="ch-decisions"></table></div></section>
+</div>
+
+<div class="tab" id="t-voice" hidden>
+<section class="wide" id="am"><h2>Activity menu</h2>
+<p class="dim">Changes what everyone watching the Activity and OBS sees. Only you can use this.</p>
+<div class="am-top"><iframe id="am-frame" title="live preview of her"></iframe>
+<div class="am-side"><p id="am-now" class="am-now">-</p>
+<div class="row"><button class="go am-big" id="am-reset" type="button">Reset to automatic</button></div>
+<div class="row"><label for="am-hold" class="dim">Hold outfit, room and mood</label><select id="am-hold" aria-label="how long to hold"><option value="0">until I reset it</option><option value="30">for 30 minutes</option><option value="120">for 2 hours</option><option value="720">for 12 hours</option></select></div>
+<div class="row"><label class="check"><input type="checkbox" id="am-touch"> Viewers can boop, pet and grab her ears and tail</label></div>
+<div class="row"><button id="am-screen" type="button">Screen stage</button></div></div></div>
+<h3>Outfit</h3><div class="am-grid" id="am-outfits"></div>
+<div class="row"><button id="am-outfit-auto" type="button">Let her pick the outfit</button></div>
+<h3>Background</h3><div class="am-grid am-rooms" id="am-rooms"></div>
+<div class="row"><button id="am-room-auto" type="button">Let her pick the room</button></div>
+<h3>Mood</h3><div class="row" id="am-moods"></div>
+<h3>Face</h3><div class="row" id="am-faces"></div>
+<div class="row"><label for="am-face-for" class="dim">Hold the face</label><select id="am-face-for" aria-label="how long to hold the face"><option value="5">5 s</option><option value="8" selected>8 s</option><option value="15">15 s</option></select><button id="am-face-clear" type="button">Release the face</button></div>
+</section>
+<section class="wide" id="gm"><h2>Games</h2>
+<p class="dim">Steam, Roblox and Minecraft on her desktop. Only you can use this. Passwords you type here go straight to her login window and are never saved or shown to her.</p>
+<div id="gm-asks"></div>
+<dl id="gm-info"></dl>
+<div class="row"><button id="gm-steam" type="button">Steam</button><button id="gm-roblox" type="button">Roblox</button><button id="gm-minecraft" type="button">Minecraft</button><button class="danger" id="gm-kill" type="button">Kill all games</button><button id="gm-reload" type="button">Reload</button></div>
+<h3>Steam games</h3>
+<div class="scroll"><table id="gm-games"></table></div>
+<div class="row"><input type="text" id="gm-appid" inputmode="numeric" placeholder="appid from the store link" class="grow"><button id="gm-install" type="button">Install</button><button id="gm-launch" type="button">Launch</button><button id="gm-uninstall" type="button">Uninstall</button><button id="gm-stop" type="button">Stop game</button></div>
+<div class="row"><label for="gm-minutes" class="dim">Play session</label><input type="text" id="gm-minutes" inputmode="numeric" value="15" maxlength="2"><button id="gm-session" type="button">Start</button></div>
+<h3>Roblox and Minecraft</h3>
+<div class="row"><input type="text" id="gm-target" placeholder="roblox experience id, or minecraft server name or singleplayer" class="grow"><input type="text" id="gm-name" placeholder="name when approving" maxlength="60"><button id="gm-glaunch" type="button">Launch</button><button id="gm-gstop" type="button">Stop</button></div>
+<div class="row"><select id="gm-which" aria-label="launcher"><option value="roblox">roblox</option><option value="minecraft">minecraft</option></select><button id="gm-approve" type="button">Approve target</button><button id="gm-revoke" type="button">Remove target</button><label class="check"><input type="checkbox" id="gm-rchat"> Roblox chat keys (voice is always off)</label></div>
+<h3>Activity (rpc)</h3>
+<div class="row"><label class="check"><input type="checkbox" id="gm-rpc"> show what her desktop apps send (Steam games, Sober, Modrinth) as her Discord activity</label></div>
+<dl id="gm-rpc-info"></dl>
+<h3>Rules</h3>
+<div class="row"><label class="check"><input type="checkbox" id="gm-adult"> adult-rated games</label><label class="check"><input type="checkbox" id="gm-multi"> multiplayer and anti-cheat games</label><label class="check"><input type="checkbox" id="gm-others"> others may launch and stop</label></div>
+<div class="row"><input type="text" id="gm-allow" inputmode="numeric" placeholder="appid" maxlength="10"><button id="gm-allow-go" type="button">Always allow</button><button id="gm-deny-go" type="button">Block</button><button id="gm-unlist-go" type="button">Clear</button></div>
+<p class="dim" id="gm-rules"></p>
+<h3>Log in (she cannot see her screen while this is open)</h3>
+<div class="row"><select id="gm-login-for" aria-label="which login"><option value="steam">steam</option><option value="roblox">roblox</option><option value="minecraft">minecraft</option></select><button id="gm-open" type="button">Open the login window</button><button id="gm-view" type="button">Show her screen</button><button id="gm-end" type="button">Done</button></div>
+<div class="row"><input type="text" id="gm-user" autocomplete="off" placeholder="steam username"><input type="password" id="gm-pass" autocomplete="new-password" placeholder="steam password"><input type="text" id="gm-guard" autocomplete="off" placeholder="guard code" maxlength="5"><button class="go" id="gm-login" type="button">Sign in to Steam</button></div>
+<div class="row"><input type="password" id="gm-type" autocomplete="new-password" placeholder="type into her screen (Roblox or Microsoft login, Steam Guard)" class="grow"><button id="gm-send" type="button">Type</button><button id="gm-k-tab" type="button">Tab</button><button id="gm-k-enter" type="button">Enter</button><button id="gm-k-esc" type="button">Esc</button></div>
+<img id="gm-shot" alt="her screen during login" hidden>
+<h3>Take control of her screen</h3>
+<p class="dim">A live view of her desktop with your mouse and keyboard. While it runs she cannot use her screen, nothing she sees is shared to Discord or the Activity, and it stops by itself. Use it to log her into Steam, Roblox, Microsoft and so on. Typed passwords go straight to her screen and are never stored or logged.</p>
+<div class="row"><select id="ct-minutes" aria-label="how long"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="60">60 min</option><option value="120">120 min</option></select><button class="go" id="ct-open" type="button">Take control</button><button class="danger" id="ct-stop" type="button">End control</button><span class="dim" id="ct-state"></span></div>
+</section>
+<section class="wide" id="mc"><h2>Minecraft servers and packs</h2>
+<p class="dim">She may only join servers on this list, with the modpack linked to the server. Addresses must be on your network unless you tick public. Packs are never run by the bot, it only imports them through the Modrinth App.</p>
+<h3>Servers</h3>
+<div class="scroll"><table id="mc-servers"></table></div>
+<div class="row"><input type="text" id="mc-sname" placeholder="name" maxlength="32"><input type="text" id="mc-saddr" placeholder="host:port" class="grow" maxlength="100"><select id="mc-spack" aria-label="pack for this server"></select><input type="text" id="mc-smax" inputmode="numeric" value="60" maxlength="3" aria-label="max minutes per session"></div>
+<div class="row"><input type="text" id="mc-snotes" placeholder="notes" class="grow" maxlength="120"><label class="check"><input type="checkbox" id="mc-spublic"> public address allowed</label><label class="check"><input type="checkbox" id="mc-son" checked> on</label></div>
+<div class="row"><button class="go" id="mc-ssave" type="button">Save server</button><button id="mc-sjoin" type="button">Join now</button><button class="danger" id="mc-sdel" type="button">Remove server</button></div>
+<div class="row"><label for="mc-ports" class="dim">Allowed ports</label><input type="text" id="mc-ports" placeholder="25565" maxlength="60"><button id="mc-ports-go" type="button">Save ports</button></div>
+<h3>Modpacks</h3>
+<div class="scroll"><table id="mc-packs"></table></div>
+<div class="row"><input type="text" id="mc-pname" placeholder="pack name" maxlength="40"><select id="mc-psource" aria-label="pack source"><option value="instance">instance already in the app</option><option value="modrinth">modrinth project</option><option value="local">uploaded file</option></select><input type="text" id="mc-pinst" placeholder="instance name in the app" maxlength="60"></div>
+<div class="row"><input type="text" id="mc-pslug" placeholder="modrinth slug" maxlength="64"><input type="text" id="mc-pver" placeholder="modrinth version id" maxlength="16"><select id="mc-ploader" aria-label="loader"><option value="">loader</option><option>neoforge</option><option>fabric</option><option>forge</option><option>quilt</option></select><input type="text" id="mc-pmc" placeholder="mc version" maxlength="24"><input type="text" id="mc-pjava" placeholder="java" inputmode="numeric" maxlength="2"></div>
+<div class="row"><button class="go" id="mc-psave" type="button">Save pack</button><button id="mc-pinstall" type="button">Install or check</button><button class="danger" id="mc-pdel" type="button">Remove pack</button></div>
+<div class="row"><input type="file" id="mc-file" accept=".mrpack,.zip" class="grow"><button id="mc-upload" type="button">Upload pack file</button><span class="dim" id="mc-prog"></span></div>
+<h3>Recent joins and changes</h3>
+<div class="scroll"><table id="mc-log"></table></div>
+</section>
+<div id="ct-banner" hidden><span id="ct-banner-text"></span><button type="button" class="small" id="ct-banner-open">Open</button><button type="button" class="small danger" id="ct-banner-end">End</button><button type="button" class="small danger" id="ct-banner-kill">Kill switch</button></div>
+<div id="ct" hidden>
+<div class="ctbar"><strong>You are controlling her screen</strong><span id="ct-left" class="dim"></span><button type="button" class="small" id="ct-extend">+15 min</button><button type="button" class="small" id="ct-sel" hidden>Smooth view</button><button type="button" class="small" id="ct-tab">Tab</button><button type="button" class="small" id="ct-enter">Enter</button><button type="button" class="small" id="ct-esc">Esc</button><button type="button" class="small danger" id="ct-end">End control</button><button type="button" class="small danger" id="ct-kill">Kill switch</button><button type="button" class="small" id="ct-hide">Hide view</button></div>
+<div class="ctview"><img id="ct-img" alt="her screen" draggable="false" tabindex="0"></div>
+<div class="ctbar"><input type="text" id="ct-text" class="grow" autocomplete="off" placeholder="paste or type text, sent as typing" maxlength="2000"><button type="button" class="small" id="ct-text-go">Type text</button><input type="password" id="ct-pass" class="grow" autocomplete="new-password" placeholder="password, masked" maxlength="256"><label class="check"><input type="checkbox" id="ct-pass-enter" checked> Enter</label><button type="button" class="small go" id="ct-pass-go">Type password</button></div>
+</div>
+<section><h2>Call</h2><dl id="vo-info"></dl>
+<div class="row"><select id="vo-channel" class="grow" aria-label="voice channel"></select><button class="go" id="vo-join">Join</button><button class="danger" id="vo-leave">Leave</button></div>
+</section>
+<section><h2>People and packets</h2><div class="scroll"><table id="vo-people"></table></div></section>
+<section><h2>Last turn latency</h2><div id="vo-turns"></div><div class="legend" id="vo-legend"></div></section>
+<section><h2>Make her say</h2>
+<textarea id="vo-say" maxlength="600" placeholder="she says this in the call"></textarea>
+<div class="row"><button class="go" id="vo-speak">Speak in call</button><button id="vo-preview">Preview here</button></div>
+<audio id="vo-audio" controls hidden></audio>
+</section>
+<section><h2>Voice settings</h2><div id="vo-tune"></div><div class="field"><label><input type="checkbox" id="vo-self" checked> let her change her own voice</label></div><div class="row"><button class="go" id="vo-save">Save</button><button id="vo-try">Try it</button><button class="danger" id="vo-reset">Reset to default</button></div></section>
+<section><h2>Emotion tags</h2>
+<p class="dim">Tags: <span id="vo-tags" class="mono"></span>. Stage directions like *laughs* and lol turn into tags.</p>
+<textarea id="vo-tagtext" maxlength="600" placeholder="haha no way [sigh] fine"></textarea>
+<div class="row"><button id="vo-tagcheck">Show what TTS gets</button><button id="vo-taghear">Hear it</button></div>
+<pre id="vo-tagout" hidden></pre>
+</section>
+<section class="wide"><h2>What Whisper heard</h2><div class="scroll tall"><table id="vo-heard"></table></div></section>
+</div>
+
+<div class="tab" id="t-profile" hidden>
+<section><h2>Now</h2>
+<img id="pf-banner" class="banner" alt="" hidden>
+<div class="row"><img id="pf-avatar" class="avatar" alt=""><div class="grow"><div class="big" id="pf-name"></div><div class="dim" id="pf-status"></div><div class="dim" id="pf-pronouns"></div></div></div>
+<pre id="pf-bio"></pre>
+<div class="row"><label class="check"><input type="checkbox" id="pf-self"> she may change these herself</label></div>
+</section>
+<section><h2>Change</h2>
+<label class="check"><input type="checkbox" id="pf-force"> skip the 10 minute wait (owner override)</label>
+<div class="field"><span>Status</span><div class="row"><select id="pf-kind"></select><input type="text" id="pf-stext" maxlength="128" class="grow"><button id="pf-sgo">Set</button></div></div>
+<div class="field"><span>Bio (her pronouns line gets added)</span><textarea id="pf-btext" maxlength="400"></textarea><div class="row"><button id="pf-bgo">Set bio</button></div></div>
+<div class="field"><span>Pronouns</span><div class="row"><input type="text" id="pf-ptext" maxlength="40" class="grow"><button id="pf-pgo">Set</button></div></div>
+<div class="field"><span>Username <span id="pf-left"></span></span><div class="row"><input type="text" id="pf-utext" maxlength="32" class="grow"><button id="pf-ugo">Rename</button></div></div>
+</section>
+<section><h2>Picture</h2>
+<div class="row"><select id="pf-pkind"><option value="avatar">avatar</option><option value="banner">banner</option></select></div>
+<div class="field"><span>Upload png, jpeg or gif (2 KB to 8 MB)</span><input type="file" id="pf-file" accept="image/png,image/jpeg,image/gif"></div>
+<div class="field"><span>or a link</span><input type="url" id="pf-url" placeholder="https://..."></div>
+<div class="row"><button class="go" id="pf-pgo2">Set picture</button></div>
+</section>
+<section><h2>Cooldowns</h2><dl id="pf-waits"></dl></section>
+<section class="wide"><h2>History</h2><div class="scroll tall"><table id="pf-history"></table></div></section>
+</div>
+
+<div class="tab" id="t-images" hidden>
+<section><h2>Draw</h2>
+<textarea id="im-prompt" maxlength="500" placeholder="what to draw"></textarea>
+<div class="row"><label class="check"><input type="checkbox" id="im-mine"> of herself (adds her look)</label><button class="go" id="im-go">Draw</button></div>
+<div class="preview" id="im-result"></div>
+</section>
+<section><h2>Selected picture</h2><div class="preview" id="im-pick"><p class="empty">tap a picture in the gallery</p></div>
+<div class="row"><select id="im-channel" class="grow" aria-label="channel"></select><button id="im-post">Post</button></div>
+<div class="row"><label class="check"><input type="checkbox" id="im-force"> skip wait</label><button id="im-avatar">Use as avatar</button><button id="im-banner">Use as banner</button></div>
+</section>
+<section><h2>Her look (look.txt)</h2><textarea id="im-look" class="code"></textarea><div class="row"><button class="go" id="im-lsave">Save look</button><span class="dim">old copy goes to persona backups</span></div></section>
+<section><h2>Negative prompt (image server)</h2><pre id="im-neg"></pre></section>
+<section class="wide"><h2>Gallery</h2><div class="gallery" id="im-gallery"></div></section>
+<section class="wide"><h2>Reference images</h2>
+<p class="dim">Pictures of what she should look like. When the switch is on, her pictures of herself get steered by these through IP-Adapter: strength 0 ignores them, 1 copies them hard (0.5-0.7 keeps her look without cloning the pose). Other pictures she draws aren't touched. PNG, JPEG or WebP, max 4 MB each.</p>
+<div class="row"><label class="check"><input type="checkbox" id="rf-on"> use references for her selfies</label><span class="dim" id="rf-state"></span></div>
+<div class="field"><span id="rf-scalelabel">strength</span><input type="range" id="rf-scale" min="0" max="1" step="0.05" value="0.6"></div>
+<label class="dropzone" id="rf-drop">drop pictures here or tap to pick<input type="file" id="rf-file" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
+<div class="gallery" id="rf-grid"></div>
+<h3>Test render</h3>
+<div class="row"><input type="text" id="rf-prompt" maxlength="300" placeholder="extra prompt (optional)" class="grow"><button class="go" id="rf-test">Test render</button></div>
+<div class="preview" id="rf-result"></div>
+</section>
+</div>
+
+<div class="tab" id="t-favorites" hidden>
+<section class="wide"><h2>Favorites <span class="dim" id="fv-count"></span></h2>
+<div class="row"><select id="fv-sort" aria-label="sort"><option value="new">newest</option><option value="old">oldest</option></select><input type="search" id="fv-q" placeholder="search notes" class="grow"></div>
+<div class="fgrid" id="fv-grid"></div>
+<div class="row"><button id="fv-more" hidden>Load more</button></div>
+<div id="fv-end"></div>
+</section>
+</div>
+
+<div class="tab" id="t-memory" hidden>
+<section class="wide"><div class="stats" id="me-stats"></div></section>
+<section class="wide"><h2>Her notes</h2>
+<div class="row"><input type="search" id="me-q" placeholder="search notes" class="grow"><select id="me-fabout" aria-label="about"><option value="">anyone</option></select><select id="me-fkind" aria-label="kind"><option value="">any kind</option></select><select id="me-fweight" aria-label="weight"><option value="">any weight</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5</option></select></div>
+<div class="row"><input type="text" id="me-new" maxlength="500" placeholder="new note" class="grow"><input type="text" id="me-about" maxlength="100" placeholder="about: server, self or a name"><select id="me-kind" aria-label="kind"></select><select id="me-weight" aria-label="weight"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><button class="go" id="me-add">Add</button></div>
+<div class="scroll tall"><table id="me-facts"></table></div>
+<div class="row"><input type="text" id="me-wipe" placeholder="type wipe" class="grow"><button class="danger" id="me-wipego">Wipe all notes</button></div>
+</section>
+<section><h2>Notes per person</h2><div class="scroll"><table id="me-people"></table></div></section>
+<section><h2>Reflection</h2><dl id="me-reflect"></dl><div class="row"><button class="go" id="me-reflectgo">Reflect now</button></div><p class="dim">Runs when chat is quiet: nobody pinged her or talked in voice for 2 minutes, she isn't answering anyone and nothing is training.</p></section>
+<section class="wide"><h2>Channel summaries</h2><div class="scroll"><table id="me-summaries"></table></div></section>
+<section class="wide"><h2>Memory log</h2><div class="scroll tall"><table id="me-log"></table></div></section>
+<section><h2>Consent</h2><dl id="me-consent"></dl><h3>Opted in</h3><div id="me-names" class="dim"></div></section>
+<section><h2>Training</h2><dl id="me-train"></dl><div class="meter"><div id="me-trainbar"></div></div><div class="row"><button id="me-export">Count training examples</button><span id="me-exported" class="dim"></span></div></section>
+</div>
+
+<div class="tab" id="t-training" hidden>
+<section class="wide" id="tr-act" hidden><h2>When she's used</h2><p id="tr-summary"></p><dl id="tr-conf"></dl>
+<h2>Her week</h2><div id="tr-heat" class="chart"></div>
+<h2>Average per hour</h2><div id="tr-hours" class="chart"></div>
+<h2>Last 28 days</h2><div id="tr-days" class="chart"></div><div id="tr-legend"></div>
+<div class="row"><label class="check"><input type="checkbox" id="tr-auto"> Retrain on her own in the quiet window</label><select id="tr-win" title="window length in hours"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option></select><span class="dim">hours long</span></div>
+<div class="row"><span class="dim">Retrain when both are met:</span><input type="number" id="tr-minh" min="1" max="720" step="1" class="w6" title="hours since the last auto run"><span class="dim">hours since the last auto run and</span><input type="number" id="tr-minm" min="100" max="1000000" step="100" class="w8" title="new opted-in messages"><span class="dim">new messages</span></div>
+<div class="row"><span class="dim">Start at (Chicago):</span><input type="time" id="tr-at" title="start time"><label class="check"><input type="checkbox" id="tr-at-daily"> daily</label><button id="tr-at-set">set</button><button id="tr-at-clear">clear</button><span class="dim" id="tr-at-text"></span></div>
+<p class="dim">Counts chat messages, voice minutes, DMs, site and Activity logins and picture jobs by the hour in her local time. Auto retrain needs enough hours since its last attempt and enough new opted-in messages, plus 20 minutes without anyone talking to her, an empty picture queue, no game running and a green pre-flight. It only ever starts inside her quiet window: the learned one once she has about three days of data, 03:00-08:00 (her local time) until then. Force retrain works any time. While it trains she's called Cinder [Training] with a training status; the Stop button below aborts it.</p></section>
+<section><h2>Now</h2><dl id="tr-status"></dl><div class="meter"><div id="tr-bar"></div></div><p class="dim" id="tr-note"></p></section>
+<section><h2>Last eval gate</h2><dl id="tr-eval"></dl></section>
+<section><h2>Tool calling health</h2><dl id="tr-watch"></dl><div class="row"><button id="tr-toolcheck">Quick tool check</button></div><p class="dim">After a trained model goes live she is watched for 24 hours and rolled back on her own if tool calls start failing. The quick check runs about 30 tool tests against the live model.</p></section>
+<section><h2>Reactions</h2><dl id="tr-feedback"></dl></section>
+<section class="wide"><h2>Force retrain</h2>
+<p class="dim">Trains a new adapter on opted-in chat right now, even below the message threshold. Her LLM, image and whisper models get unloaded first and she can't answer until it's done, which takes hours on this card. The opt-in filter, cleaning and the eval gate still run, and a rejected model gets thrown away.</p>
+<div class="row"><input type="text" id="tr-confirm" placeholder="type RETRAIN" autocomplete="off" class="grow"><button class="go huge" id="tr-start">Force retrain now</button><button id="tr-check">Pre-flight check</button><button class="danger" id="tr-cancel" hidden>Stop training (abort)</button></div>
+<ul class="problems" id="tr-problems" hidden></ul>
+</section>
+<section><h2>Pre-flight</h2><dl id="tr-checks"></dl></section>
+<section><h2>Roll back</h2><p class="dim">Drops the newest trained model and goes back to the one before (or the base model). Put the name it shows in LOCAL_MODEL and restart her.</p>
+<div class="row"><input type="text" id="tr-rbconfirm" placeholder="type rollback" autocomplete="off" class="grow"><button class="danger" id="tr-rollback">Roll back</button></div></section>
+<section class="wide"><h2>Progress</h2><pre id="tr-tail">nothing running</pre></section>
+<section class="wide"><h2>Adapters</h2><div class="scroll"><table id="tr-adapters"></table></div></section>
+<section class="wide"><h2>Rated replies</h2><div class="scroll"><table id="tr-rated"></table></div></section>
+</div>
+
+<div class="tab" id="t-persona" hidden>
+<section class="wide"><h2>Edit</h2>
+<div class="row"><select id="pe-file" class="grow"><option value="persona">persona.md</option><option value="appearance">appearance.md</option><option value="look">look.txt</option></select><span class="dim" id="pe-meta"></span></div>
+<textarea id="pe-text" class="code" spellcheck="false"></textarea>
+<div class="row"><button id="pe-diff">Show diff</button><button class="go" id="pe-save">Save (backs up first)</button><button id="pe-reload">Reload into her brain</button><button id="pe-reset">Discard edits</button></div>
+<pre id="pe-out" class="diff" hidden></pre>
+</section>
+<section class="wide"><h2>Backups</h2><div class="scroll tall"><table id="pe-backups"></table></div></section>
+</div>
+
+<div class="tab" id="t-tools" hidden>
+<section class="wide"><h2>Tools</h2><div class="scroll"><table id="to-tools"></table></div></section>
+<section><h2>Switches</h2><div class="row" id="to-switches"></div></section>
+<section><h2>Rate limits</h2><dl id="to-rates"></dl></section>
+<section><h2>Slur filter test</h2><input type="text" id="to-slur" placeholder="type something" class="grow"><div class="row"><button id="to-slurgo">Check</button><span id="to-slurout"></span></div></section>
+<section><h2>Echo filter test</h2><input type="text" id="to-echo1" placeholder="her message"><div class="row"></div><input type="text" id="to-echo2" placeholder="what they said"><div class="row"><button id="to-echogo">Check</button><span id="to-echoout"></span></div></section>
+<section><h2>Blocked lately</h2><div class="scroll tall"><table id="to-blocked"></table></div></section>
+<section><h2>Web calls</h2><div class="scroll tall"><table id="to-web"></table></div></section>
+<section><h2>Screen log</h2><div class="scroll tall"><table id="to-screen"></table></div></section>
+<section><h2>Her computer</h2><div class="scroll tall"><table id="to-desktop"></table></div></section>
+<section><h2>Commands</h2><div class="scroll"><table id="to-commands"></table></div></section>
+</div>
+
+<div class="tab" id="t-logs" hidden>
+<section class="wide"><h2>Bot log</h2>
+<div class="row"><input type="search" id="lg-q" placeholder="filter" class="grow"><select id="lg-level"><option value="">all</option><option value="error">errors</option><option value="voice">voice only</option><option value="web">dashboard</option></select><button id="lg-pause">Pause</button><button id="lg-dl">Download</button></div>
+<pre id="lg-out"></pre>
+</section>
+<section><h2>GPU processes</h2><div class="scroll"><table id="lg-apps"></table></div><div id="lg-cards"></div></section>
+<section><h2>Ollama</h2><dl id="lg-llm"></dl><div class="scroll"><table id="lg-ps"></table></div></section>
+<section class="wide"><h2>Dashboard audit</h2><div class="scroll tall"><table id="lg-audit"></table></div></section>
+</div>
+
+<div class="tab" id="t-server" hidden>
+<section class="wide"><div class="stats" id="sv-stats"></div></section>
+<section><h2>Consent funnel</h2><div id="sv-funnel"></div></section>
+<section><h2>Reminder pings</h2><dl id="sv-ping"></dl><div class="row"><button id="sv-pingtoggle">Pings</button><button class="go" id="sv-pingnow">Ping now</button></div></section>
+<section><h2>Her status</h2><div class="row"><label class="check"><input type="checkbox" id="sv-selfstatus"> Pick her own status from what she is up to</label></div></section>
+<section><h2>#start-here</h2><dl id="sv-start"></dl></section>
+<section><h2>Guild</h2><dl id="sv-guild"></dl></section>
+<section class="wide"><h2>What setup changed</h2><div class="scroll tall"><table id="sv-changes"></table></div></section>
+<section class="wide"><h2>Setup</h2>
+<div class="row"><input type="text" id="sv-confirm" placeholder="type setup or undo" class="grow"><button class="go" id="sv-setup">Run setup</button><button class="danger" id="sv-undo">Undo setup</button></div>
+<pre id="sv-report" hidden></pre>
+</section>
+<section class="wide"><h2>Talkativeness</h2><dl id="sv-talk"></dl>
+<div class="row"><button id="sv-talktoggle">Talking</button><select id="sv-preset" aria-label="preset"><option value="quiet">quiet</option><option value="normal">normal</option><option value="chatty">chatty</option></select><button id="sv-unquiet">End quiet mode</button></div>
+<div class="row"><label>starts an hour <input type="number" id="sv-perhour" min="0" max="12" step="1"></label><label>gap (min) <input type="number" id="sv-gap" min="5" max="240" step="1"></label><label>replies per 10 min <input type="number" id="sv-replies" min="0" max="10" step="1"></label><label>react chance <input type="number" id="sv-react" min="0" max="1" step="0.05"></label><button class="go" id="sv-caps">Save caps</button></div>
+<div class="scroll"><table id="sv-talklog"></table></div></section>
+<section class="wide"><h2>Output filter</h2><dl id="sv-filter"></dl>
+<div class="row" id="sv-flpresets"></div>
+<div class="row"><textarea id="sv-flcustom" maxlength="20000" class="grow" placeholder="custom words or phrases she can't say, one per line"></textarea></div>
+<div class="row"><label class="check"><input type="checkbox" id="sv-flwhole"> whole words only</label><button class="go" id="sv-flsave">Save presets and list</button></div>
+<div class="row"><button id="sv-flai">AI stage</button><input type="text" id="sv-flmodel" maxlength="80" placeholder="small model name, empty = AI stage off" aria-label="filter model" class="grow"><button class="go" id="sv-flmodelsave">Save model</button></div>
+<p class="dim">A filtered line is never sent. She posts "filtered" instead, at most once every 20 seconds per channel. Hard presets filter at once, soft ones (spam, invites, custom) get one nudge to rephrase first. The sexual-content-involving-minors preset is always on and can't be switched off. The AI stage only judges lines the presets let through, never delays a reply more than 2.5 seconds and lets the line through if the model is down or the GPU is busy. Only the first 12 characters of a filtered line are kept, masked.</p>
+<div class="scroll"><table id="sv-flevents"></table></div></section>
+<section class="wide"><h2>Screen watching</h2><dl id="sv-watch"></dl>
+<div class="row"><button id="sv-watchtoggle">Watching</button><button id="sv-watchopen">Open to everyone</button><button class="danger" id="sv-watchstop">Stop all sharing</button></div>
+<div class="row"><input type="text" id="sv-watchname" placeholder="login name or 123456@discord" aria-label="login name" class="grow"><button id="sv-watchadd">Allow</button><button id="sv-watchrm">Remove</button><button class="danger" id="sv-watchblock">Block</button><button id="sv-watchunblock">Unblock</button></div>
+<div class="scroll"><table id="sv-watchlist"></table></div></section>
+<section class="wide"><h2>Discord Activity</h2><dl id="sv-activity"></dl>
+<div class="row"><button id="sv-actenabled">Activity</button><button id="sv-actscreen">Screen switch</button><button id="sv-actlive">Her screen</button><button class="danger" id="sv-actkill">Kill switch</button></div></section>
+<section class="wide"><h2>Danger zone</h2><div class="row"><button id="sv-unload">Unload GPU models</button><button class="danger" id="sv-restart">Ask for restart</button></div></section>
+</div>
+
+<div class="tab" id="t-avatar" hidden>
+<section class="wide"><h2>Face cam link for OBS</h2>
+<div class="row"><input type="text" id="av-url" readonly class="grow" aria-label="OBS link"><button id="av-copy">Copy</button><button class="danger" id="av-new">New token</button></div>
+<p class="dim">This link only opens the face page, its pictures and its live feed, nothing else. Keep it to yourself anyway. A new token kicks every open copy.</p>
+<dl id="av-info"></dl>
+</section>
+<section><h2>Preview</h2><iframe id="av-frame" title="avatar preview"></iframe></section>
+<section><h2>Try it without Discord</h2>
+<div class="row" id="av-emotions"></div>
+<div class="row"><input type="text" id="av-text" class="grow" maxlength="300" placeholder="hey chat [laugh] this is my face" aria-label="test line"><button class="go" id="av-speak">Talk</button></div>
+<div class="row"><button id="av-think">Thinking</button><button id="av-listen">Listening</button><button id="av-idle">Idle</button><input type="text" id="av-emoji" maxlength="8" placeholder="✨" aria-label="emoji"><button id="av-react">React</button></div>
+<div class="row" id="av-moods"></div>
+</section>
+<section><h2>Background</h2>
+<p class="dim" id="av-scene-now">-</p>
+<div class="row" id="av-scenes"></div>
+<div class="row"><select id="av-scene-hold" aria-label="how long"><option value="0">until I let her pick</option><option value="30">for 30 minutes</option><option value="120">for 2 hours</option><option value="720">for 12 hours</option></select><button class="go" id="av-scene-auto">Let her pick</button></div>
+<div class="row"><label class="check"><input type="checkbox" id="av-touch"> Viewers can boop, pet and grab her ears and tail in the Activity</label></div>
+<p class="dim">She switches rooms by herself by mood and time of day (at most every 10 minutes) and can pick one with her tool. A room you pin here wins over both.</p>
+</section>
+<section class="wide"><h2>OBS setup</h2>
+<ol>
+<li>In OBS add a Browser source and paste the link above as its URL. Any width and height works, she fills it, like 1280 x 720 or 720 x 900. Add &amp;scene=plain for a transparent overlay instead of her room, &amp;noload=1 to skip the loading screen.</li>
+<li>Turn off "Shutdown source when not visible" and turn on "Refresh browser when scene becomes active".</li>
+<li>Click Start Virtual Camera.</li>
+<li>In your own Discord, Settings, Voice &amp; Video, pick "OBS Virtual Camera" and turn your camera on in the call.</li>
+</ol>
+<p class="dim">Bots can't send video in Discord, so this goes through your own client. Extra link options: &amp;scale=1.2 &amp;mirror=1 &amp;bg=%23202020 (drop transparent=1 for a color) &amp;fps=30 &amp;lag=250 (move the mouth later if it runs ahead of her voice) &amp;debug=1 or 2.</p>
+<p class="dim">Press Tab on the face page (or in the preview) for the test menu: every face, mouth and eye, blinks, fake talking, emotes, motion sliders, debug views and presets. Open the page with &amp;selftest=1 once in OBS or Chrome to check WebGL draws right. The menu never shows in OBS (transparent=1) unless you add &amp;menu=1.</p>
+</section>
+</div>
+
+</main>
+<div id="lb" role="dialog" aria-modal="true" aria-label="picture viewer" hidden>
+<div class="lbbar"><span class="dim grow" id="lb-info"></span><button id="lb-close" aria-label="close">Close</button></div>
+<div class="lbpic"><button id="lb-prev" aria-label="previous">&lsaquo;</button><img id="lb-img" alt=""><button id="lb-next" aria-label="next">&rsaquo;</button></div>
+<div class="lbnote dim" id="lb-note"></div>
+<div class="row lbacts"><button id="lb-fav">Unfavorite</button><a id="lb-dl" class="btn" href="#" download>Download</a><button id="lb-edit">Edit note</button><button id="lb-copy">Copy prompt</button></div>
+</div>
+<div id="toast" role="status"></div>
+<script nonce="__NONCE__">__JS__</script>
+</body>
+</html>

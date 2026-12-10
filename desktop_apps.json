@@ -1,0 +1,46 @@
+{
+  "browser": [
+    "exo-open",
+    "--launch",
+    "WebBrowser"
+  ],
+  "terminal": [
+    "xterm"
+  ],
+  "files": [
+    "thunar"
+  ],
+  "editor": [
+    "mousepad"
+  ],
+  "vesktop": [
+    "gtk-launch",
+    "vesktop"
+  ],
+  "steam": [
+    "steam"
+  ],
+  "game": [
+    "steam"
+  ],
+  "sober": [
+    "flatpak",
+    "run",
+    "org.vinegarhq.Sober"
+  ],
+  "roblox": [
+    "flatpak",
+    "run",
+    "org.vinegarhq.Sober"
+  ],
+  "modrinth": [
+    "flatpak",
+    "run",
+    "com.modrinth.ModrinthApp"
+  ],
+  "minecraft": [
+    "flatpak",
+    "run",
+    "com.modrinth.ModrinthApp"
+  ]
+}

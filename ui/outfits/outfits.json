@@ -1,0 +1,140 @@
+{
+ "default": "hoodie",
+ "outfits": [
+  {
+   "name": "hoodie",
+   "title": "her usual dark hoodie",
+   "file": "base.png"
+  },
+  {
+   "name": "midnight",
+   "title": "black hoodie",
+   "file": "base-midnight.png"
+  },
+  {
+   "name": "wine",
+   "title": "wine red hoodie",
+   "file": "base-wine.png"
+  },
+  {
+   "name": "forest",
+   "title": "forest green hoodie",
+   "file": "base-forest.png"
+  },
+  {
+   "name": "pajamas",
+   "title": "lavender pajamas with stars",
+   "file": "base-pajamas.png"
+  },
+  {
+   "name": "sweater",
+   "title": "cream knit sweater",
+   "file": "base-sweater.png"
+  },
+  {
+   "name": "buttonup",
+   "title": "white button-up shirt with a loose tie",
+   "file": "base-buttonup.png"
+  },
+  {
+   "name": "turtleneck",
+   "title": "black turtleneck under a white coat",
+   "file": "base-turtleneck.png"
+  },
+  {
+   "name": "striped",
+   "title": "striped long-sleeve tee",
+   "file": "base-striped.png"
+  },
+  {
+   "name": "bandtee",
+   "title": "plain black t-shirt",
+   "file": "base-bandtee.png"
+  },
+  {
+   "name": "tankcardigan",
+   "title": "tank top with an open beige cardigan",
+   "file": "base-tankcardigan.png"
+  },
+  {
+   "name": "denim",
+   "title": "denim jacket over a tee",
+   "file": "base-denim.png"
+  },
+  {
+   "name": "leather",
+   "title": "black leather biker jacket",
+   "file": "base-leather.png"
+  },
+  {
+   "name": "gothdress",
+   "title": "gothic lace-trim dress with puffy sleeves",
+   "file": "base-gothdress.png"
+  },
+  {
+   "name": "witch",
+   "title": "witch outfit with a cape",
+   "file": "base-witch.png"
+  },
+  {
+   "name": "maid",
+   "title": "cafe maid dress with an apron",
+   "file": "base-maid.png"
+  },
+  {
+   "name": "yukata",
+   "title": "yukata with an obi",
+   "file": "base-yukata.png"
+  },
+  {
+   "name": "sailor",
+   "title": "sailor-collar blouse",
+   "file": "base-sailor.png"
+  },
+  {
+   "name": "blazer",
+   "title": "white blazer and tie",
+   "file": "base-blazer.png"
+  },
+  {
+   "name": "turtleknit",
+   "title": "oversized turtleneck knit",
+   "file": "base-turtleknit.png"
+  },
+  {
+   "name": "flannel",
+   "title": "flannel shirt",
+   "file": "base-flannel.png"
+  },
+  {
+   "name": "sleepshirt",
+   "title": "pajama button shirt",
+   "file": "base-sleepshirt.png"
+  },
+  {
+   "name": "trackjacket",
+   "title": "retro track jacket",
+   "file": "base-trackjacket.png"
+  },
+  {
+   "name": "robe",
+   "title": "cozy fluffy robe",
+   "file": "base-robe.png"
+  },
+  {
+   "name": "zipjacket",
+   "title": "sporty zip jacket",
+   "file": "base-zipjacket.png"
+  },
+  {
+   "name": "cathoodie",
+   "title": "pink hoodie with a cat face",
+   "file": "base-cathoodie.png"
+  },
+  {
+   "name": "wintercoat",
+   "title": "winter coat with a scarf",
+   "file": "base-wintercoat.png"
+  }
+ ]
+}

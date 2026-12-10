@@ -1,0 +1,14 @@
+[Unit]
+Description=Cinder tts server
+After=network-online.target
+
+[Service]
+User=cinder
+WorkingDirectory=/opt/cinder/services
+EnvironmentFile=/opt/cinder/cinder.env
+ExecStart=/opt/cinder/.venv-services/bin/uvicorn tts_server:app --host 127.0.0.1 --port 7872
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

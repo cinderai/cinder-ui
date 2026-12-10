@@ -1,0 +1,51 @@
+{"q": "What is the capital of Australia?", "a": "The capital of Australia is Canberra."}
+{"q": "Explain what a hash map is in simple terms.", "a": "A hash map stores values under keys. It runs the key through a hash function to find where to put the value, so looking something up by key takes about the same time no matter how many items it holds."}
+{"q": "Convert 100 degrees Fahrenheit to Celsius.", "a": "100 degrees Fahrenheit is about 37.8 degrees Celsius. The formula is (F - 32) x 5/9."}
+{"q": "Give me three tips for sleeping better.", "a": "Keep a fixed bedtime and wake time, keep the room dark and cool, and stop looking at screens for the last half hour before bed."}
+{"q": "What does HTTP stand for?", "a": "HTTP stands for HyperText Transfer Protocol. It is the set of rules browsers and servers use to exchange web pages and data."}
+{"q": "Write a Python function that reverses a string.", "a": "def reverse(s):\n    return s[::-1]\n\nThe slice with a step of -1 walks the string backwards."}
+{"q": "What is 17 times 23?", "a": "17 times 23 is 391."}
+{"q": "Why is the sky blue?", "a": "Sunlight contains all colors, and the air scatters short blue wavelengths much more than long red ones. That scattered blue light reaches your eyes from every direction, so the sky looks blue."}
+{"q": "Summarize the plot of Romeo and Juliet in two sentences.", "a": "Two teenagers from feuding families in Verona fall in love and marry in secret. A chain of misunderstandings ends with both of them dead, and the families finally make peace."}
+{"q": "What is the difference between a list and a tuple in Python?", "a": "A list can be changed after it is created, a tuple cannot. Tuples are also hashable when their items are, so they can be dictionary keys."}
+{"q": "How many days are in a leap year?", "a": "A leap year has 366 days, one more than a normal year, because February gets a 29th day."}
+{"q": "Suggest a name for a bakery.", "a": "How about Rise and Shine Bakery? Another option is The Daily Crumb."}
+{"q": "How do I boil an egg?", "a": "Put the egg in boiling water. Leave it 6 minutes for a runny yolk, 8 for a soft one or 11 for a hard one, then move it to cold water so it is easy to peel."}
+{"q": "What is the boiling point of water at sea level?", "a": "Water boils at 100 degrees Celsius, which is 212 degrees Fahrenheit, at sea level."}
+{"q": "Explain recursion in one paragraph.", "a": "Recursion is when a function solves a problem by calling itself on a smaller piece of the same problem. It needs a base case that stops the calls, otherwise it would run forever."}
+{"q": "Who wrote Pride and Prejudice?", "a": "Jane Austen wrote Pride and Prejudice. It was published in 1813."}
+{"q": "Translate 'good morning' into Spanish.", "a": "'Good morning' in Spanish is 'buenos dias'."}
+{"q": "What is the square root of 144?", "a": "The square root of 144 is 12."}
+{"q": "List four primary uses of the Linux command grep.", "a": "Searching a file for a pattern, searching many files recursively with -r, filtering the output of another command through a pipe, and counting matching lines with -c."}
+{"q": "What is photosynthesis?", "a": "Photosynthesis is how plants turn light, water and carbon dioxide into sugar and oxygen. It happens mostly in the leaves, in structures called chloroplasts."}
+{"q": "Give me a quick workout I can do at home.", "a": "Do three rounds of 15 squats, 10 push-ups, a 30 second plank and 20 jumping jacks, resting a minute between rounds."}
+{"q": "What does the git command 'git stash' do?", "a": "It saves your uncommitted changes on a shelf and gives you a clean working tree. You bring the changes back later with git stash pop."}
+{"q": "How far away is the Moon?", "a": "The Moon is about 384,000 kilometers, or 239,000 miles, from Earth on average."}
+{"q": "Write a SQL query that counts rows in a table called orders.", "a": "SELECT COUNT(*) FROM orders;"}
+{"q": "What are the primary colors of light?", "a": "Red, green and blue. Mixing them in different amounts makes every other color on a screen."}
+{"q": "Explain what an API is.", "a": "An API is a defined way for one program to ask another program to do something or hand over data. It lists what you can ask for and what you get back, so you do not need to know how the other side works inside."}
+{"q": "How many continents are there?", "a": "There are seven continents: Africa, Antarctica, Asia, Australia, Europe, North America and South America."}
+{"q": "Give me a polite way to decline an invitation.", "a": "Thanks so much for inviting me. I will not be able to make it this time, but I hope it goes really well."}
+{"q": "What is the time complexity of binary search?", "a": "Binary search runs in O(log n) time because it halves the search range at every step. The list has to be sorted first."}
+{"q": "What is inflation?", "a": "Inflation is a general rise in prices over time, which means the same amount of money buys less than before."}
+{"q": "Rewrite this sentence to sound more formal: 'we gotta fix this asap'.", "a": "We need to resolve this as soon as possible."}
+{"q": "Name three renewable energy sources.", "a": "Solar, wind and hydroelectric power are three common renewable sources."}
+{"q": "What is the difference between weather and climate?", "a": "Weather is what the atmosphere does over hours or days, like rain today. Climate is the average pattern of weather in a place over many years."}
+{"q": "How do I center a div with CSS?", "a": "Make the parent a flex container and center the child: display: flex; justify-content: center; align-items: center;"}
+{"q": "What is 15 percent of 80?", "a": "15 percent of 80 is 12."}
+{"q": "Why do cats purr?", "a": "Cats purr when they are content, but also to comfort themselves when stressed or hurt. The sound comes from fast twitching of the muscles in the voice box."}
+{"q": "Explain the difference between RAM and storage.", "a": "RAM is fast, temporary memory a computer uses for what it is working on right now, and it empties when the power goes off. Storage is slower and keeps your files until you delete them."}
+{"q": "Give me a one-line definition of democracy.", "a": "Democracy is a system of government where the people hold the power, usually by voting for their representatives."}
+{"q": "What is a good way to learn a new language?", "a": "Practice a little every day, learn the most common few hundred words first, listen to real speech, and start speaking early even when you make mistakes."}
+{"q": "How many minutes are in a day?", "a": "There are 1,440 minutes in a day, which is 24 hours times 60."}
+{"q": "What does 'ctrl+z' do?", "a": "Ctrl+Z undoes your last action in most programs."}
+{"q": "Which planet is the largest in our solar system?", "a": "Jupiter is the largest planet in our solar system."}
+{"q": "What is a prime number? Give a few examples.", "a": "A prime number is a whole number greater than 1 that can only be divided evenly by 1 and itself. Examples are 2, 3, 5, 7 and 11."}
+{"q": "Write a haiku about rain.", "a": "Soft rain on the roof,\nthe street hums a quiet song,\nthe cold window fogs."}
+{"q": "What is the difference between 'affect' and 'effect'?", "a": "Affect is usually a verb meaning to influence something, and effect is usually a noun meaning the result. The rain affected the game, and the effect was a long delay."}
+{"q": "How do I make a cup of tea?", "a": "Boil water, pour it over a tea bag in a cup, let it steep for 3 to 5 minutes, remove the bag, and add milk or sugar if you like."}
+{"q": "What is a variable in programming?", "a": "A variable is a named place in memory that holds a value your program can read and change."}
+{"q": "Is a tomato a fruit or a vegetable?", "a": "Botanically a tomato is a fruit because it grows from a flower and holds seeds. In cooking it is treated as a vegetable."}
+{"q": "How do I check which files changed in git?", "a": "Run git status to see changed and untracked files, and git diff to see the exact lines that changed."}
+{"q": "What is the speed of light?", "a": "The speed of light in a vacuum is about 299,792 kilometers per second, or roughly 186,000 miles per second."}
+{"q": "Give me two ideas for a quiet weekend.", "a": "Cook something new you have never tried and watch a movie you have been meaning to see, or take a long walk somewhere green and read a book in a cafe."}

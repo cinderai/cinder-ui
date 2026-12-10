@@ -1,0 +1,10 @@
+[Unit]
+Description=Cinder weekly adapter training
+After=ollama.service
+
+[Service]
+Type=oneshot
+User=cinder
+WorkingDirectory=/opt/cinder
+EnvironmentFile=/opt/cinder/cinder.env
+ExecStart=/opt/cinder/.venv/bin/python -E -s train_gate.py run

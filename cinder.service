@@ -1,0 +1,17 @@
+[Unit]
+Description=Cinder discord bot
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ned
+WorkingDirectory=/srv/cinder/app
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/srv/cinder/app/cinder.env
+ExecStart=/srv/cinder/venv-bot/bin/python main.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

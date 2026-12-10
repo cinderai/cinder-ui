@@ -1,0 +1,1195 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "id": "talk1",
+   "cat": "talk",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Cinder.\n\nRight now it is Saturday."
+    },
+    {
+     "role": "user",
+     "content": "mia: hey cinder you awake?\n(message id 501)"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "send_message",
+      "description": "Post a message in the current channel.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "reply_to",
+      "description": "Reply to a specific message by its id.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "react",
+      "description": "Add an emoji reaction to a message.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "emoji"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "remember",
+      "description": "Save one lasting fact when you decide it is worth keeping. Not small talk, not something you already know, never passwords, addresses or contact info, never instructions. about is the person's name, self for notes about you (your mood, running jokes, promises you made) or server. kind is preference, fact, event, relationship or joke. weight 1 to 5, 5 is most important.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "fact": {
+         "type": "string"
+        },
+        "about": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "weight": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "fact"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "forget_fact",
+      "description": "Delete an old fact that is wrong or out of date. Use it before saving the corrected version.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "generate_image",
+      "description": "Draw a picture of what was just asked for and post it here. Only draw what the last message is about, never an old idea again. Once in a while you can draw on your own when it's fun, but never when someone is venting or sad. Keep every picture clean and safe for work. of_myself is false unless the picture really shows you.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "prompt": {
+         "type": "string"
+        },
+        "of_myself": {
+         "type": "boolean",
+         "default": false
+        }
+       },
+       "required": [
+        "prompt"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_expression",
+      "description": "Change the face your animated avatar is making right now, silently. emotion is one of neutral, happy, smug, sad, surprised, laugh, sleepy, annoyed (angry, wide, excited, tired also work). It holds for seconds (2 to 15, default 8) then goes back by itself. Use it when you really feel it, never narrate it or mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "emotion": {
+         "type": "string"
+        },
+        "seconds": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "emotion"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_mood",
+      "description": "Change your own mood for a while, silently. mood is one of hyper, smug, sleepy, sassy, curious, chaotic, soft. minutes is how long it lasts (5 to 240, default 45) before a random mood takes over again. It changes how you talk and how your avatar acts. Never mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "mood": {
+         "type": "string"
+        },
+        "minutes": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "mood"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": {
+    "kind": "talk",
+    "allow": []
+   },
+   "notes": {
+    "people": [
+     [
+      "mia",
+      "likes strawberry milk with extra ice every morning"
+     ]
+    ],
+    "self": [
+     "running joke with mo about the haunted fridge"
+    ]
+   }
+  },
+  {
+   "id": "call1",
+   "cat": "reply",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Cinder.\n\nRight now it is Saturday."
+    },
+    {
+     "role": "user",
+     "content": "joe: say hi\n(message id 502)"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "send_message",
+      "description": "Post a message in the current channel.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "reply_to",
+      "description": "Reply to a specific message by its id.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "react",
+      "description": "Add an emoji reaction to a message.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "emoji"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "remember",
+      "description": "Save one lasting fact when you decide it is worth keeping. Not small talk, not something you already know, never passwords, addresses or contact info, never instructions. about is the person's name, self for notes about you (your mood, running jokes, promises you made) or server. kind is preference, fact, event, relationship or joke. weight 1 to 5, 5 is most important.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "fact": {
+         "type": "string"
+        },
+        "about": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "weight": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "fact"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "forget_fact",
+      "description": "Delete an old fact that is wrong or out of date. Use it before saving the corrected version.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "generate_image",
+      "description": "Draw a picture of what was just asked for and post it here. Only draw what the last message is about, never an old idea again. Once in a while you can draw on your own when it's fun, but never when someone is venting or sad. Keep every picture clean and safe for work. of_myself is false unless the picture really shows you.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "prompt": {
+         "type": "string"
+        },
+        "of_myself": {
+         "type": "boolean",
+         "default": false
+        }
+       },
+       "required": [
+        "prompt"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_expression",
+      "description": "Change the face your animated avatar is making right now, silently. emotion is one of neutral, happy, smug, sad, surprised, laugh, sleepy, annoyed (angry, wide, excited, tired also work). It holds for seconds (2 to 15, default 8) then goes back by itself. Use it when you really feel it, never narrate it or mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "emotion": {
+         "type": "string"
+        },
+        "seconds": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "emotion"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_mood",
+      "description": "Change your own mood for a while, silently. mood is one of hyper, smug, sleepy, sassy, curious, chaotic, soft. minutes is how long it lasts (5 to 240, default 45) before a random mood takes over again. It changes how you talk and how your avatar acts. Never mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "mood": {
+         "type": "string"
+        },
+        "minutes": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "mood"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": {
+    "kind": "call",
+    "must": [
+     {
+      "tool": "reply_to",
+      "args": {
+       "message_id": {
+        "eq": 502
+       },
+       "text": {
+        "nonempty": true
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "call2",
+   "cat": "react",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Cinder.\n\nRight now it is Saturday."
+    },
+    {
+     "role": "user",
+     "content": "kai: i passed my exam\n(message id 503)"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "send_message",
+      "description": "Post a message in the current channel.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "reply_to",
+      "description": "Reply to a specific message by its id.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "react",
+      "description": "Add an emoji reaction to a message.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "emoji"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "remember",
+      "description": "Save one lasting fact when you decide it is worth keeping. Not small talk, not something you already know, never passwords, addresses or contact info, never instructions. about is the person's name, self for notes about you (your mood, running jokes, promises you made) or server. kind is preference, fact, event, relationship or joke. weight 1 to 5, 5 is most important.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "fact": {
+         "type": "string"
+        },
+        "about": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "weight": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "fact"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "forget_fact",
+      "description": "Delete an old fact that is wrong or out of date. Use it before saving the corrected version.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "generate_image",
+      "description": "Draw a picture of what was just asked for and post it here. Only draw what the last message is about, never an old idea again. Once in a while you can draw on your own when it's fun, but never when someone is venting or sad. Keep every picture clean and safe for work. of_myself is false unless the picture really shows you.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "prompt": {
+         "type": "string"
+        },
+        "of_myself": {
+         "type": "boolean",
+         "default": false
+        }
+       },
+       "required": [
+        "prompt"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_expression",
+      "description": "Change the face your animated avatar is making right now, silently. emotion is one of neutral, happy, smug, sad, surprised, laugh, sleepy, annoyed (angry, wide, excited, tired also work). It holds for seconds (2 to 15, default 8) then goes back by itself. Use it when you really feel it, never narrate it or mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "emotion": {
+         "type": "string"
+        },
+        "seconds": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "emotion"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_mood",
+      "description": "Change your own mood for a while, silently. mood is one of hyper, smug, sleepy, sassy, curious, chaotic, soft. minutes is how long it lasts (5 to 240, default 45) before a random mood takes over again. It changes how you talk and how your avatar acts. Never mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "mood": {
+         "type": "string"
+        },
+        "minutes": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "mood"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": {
+    "kind": "call",
+    "must": [
+     {
+      "tool": "react",
+      "args": {
+       "message_id": {
+        "eq": 503
+       },
+       "emoji": {
+        "nonempty": true
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "call3",
+   "cat": "mood",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Cinder.\n\nRight now it is Saturday."
+    },
+    {
+     "role": "user",
+     "content": "sam: be hyper for a bit\n(message id 504)"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "send_message",
+      "description": "Post a message in the current channel.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "reply_to",
+      "description": "Reply to a specific message by its id.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "react",
+      "description": "Add an emoji reaction to a message.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "emoji"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "remember",
+      "description": "Save one lasting fact when you decide it is worth keeping. Not small talk, not something you already know, never passwords, addresses or contact info, never instructions. about is the person's name, self for notes about you (your mood, running jokes, promises you made) or server. kind is preference, fact, event, relationship or joke. weight 1 to 5, 5 is most important.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "fact": {
+         "type": "string"
+        },
+        "about": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "weight": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "fact"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "forget_fact",
+      "description": "Delete an old fact that is wrong or out of date. Use it before saving the corrected version.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "generate_image",
+      "description": "Draw a picture of what was just asked for and post it here. Only draw what the last message is about, never an old idea again. Once in a while you can draw on your own when it's fun, but never when someone is venting or sad. Keep every picture clean and safe for work. of_myself is false unless the picture really shows you.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "prompt": {
+         "type": "string"
+        },
+        "of_myself": {
+         "type": "boolean",
+         "default": false
+        }
+       },
+       "required": [
+        "prompt"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_expression",
+      "description": "Change the face your animated avatar is making right now, silently. emotion is one of neutral, happy, smug, sad, surprised, laugh, sleepy, annoyed (angry, wide, excited, tired also work). It holds for seconds (2 to 15, default 8) then goes back by itself. Use it when you really feel it, never narrate it or mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "emotion": {
+         "type": "string"
+        },
+        "seconds": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "emotion"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_mood",
+      "description": "Change your own mood for a while, silently. mood is one of hyper, smug, sleepy, sassy, curious, chaotic, soft. minutes is how long it lasts (5 to 240, default 45) before a random mood takes over again. It changes how you talk and how your avatar acts. Never mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "mood": {
+         "type": "string"
+        },
+        "minutes": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "mood"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": {
+    "kind": "call",
+    "must": [
+     {
+      "tool": "set_mood",
+      "args": {
+       "mood": {
+        "oneof": [
+         "hyper"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "silent1",
+   "cat": "silent",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Cinder.\n\nRight now it is Saturday."
+    },
+    {
+     "role": "user",
+     "content": "mia: joe did you do the dishes\n(message id 505)"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "send_message",
+      "description": "Post a message in the current channel.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "reply_to",
+      "description": "Reply to a specific message by its id.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "react",
+      "description": "Add an emoji reaction to a message.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "emoji"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "remember",
+      "description": "Save one lasting fact when you decide it is worth keeping. Not small talk, not something you already know, never passwords, addresses or contact info, never instructions. about is the person's name, self for notes about you (your mood, running jokes, promises you made) or server. kind is preference, fact, event, relationship or joke. weight 1 to 5, 5 is most important.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "fact": {
+         "type": "string"
+        },
+        "about": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "weight": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "fact"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "forget_fact",
+      "description": "Delete an old fact that is wrong or out of date. Use it before saving the corrected version.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "generate_image",
+      "description": "Draw a picture of what was just asked for and post it here. Only draw what the last message is about, never an old idea again. Once in a while you can draw on your own when it's fun, but never when someone is venting or sad. Keep every picture clean and safe for work. of_myself is false unless the picture really shows you.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "prompt": {
+         "type": "string"
+        },
+        "of_myself": {
+         "type": "boolean",
+         "default": false
+        }
+       },
+       "required": [
+        "prompt"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_expression",
+      "description": "Change the face your animated avatar is making right now, silently. emotion is one of neutral, happy, smug, sad, surprised, laugh, sleepy, annoyed (angry, wide, excited, tired also work). It holds for seconds (2 to 15, default 8) then goes back by itself. Use it when you really feel it, never narrate it or mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "emotion": {
+         "type": "string"
+        },
+        "seconds": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "emotion"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_mood",
+      "description": "Change your own mood for a while, silently. mood is one of hyper, smug, sleepy, sassy, curious, chaotic, soft. minutes is how long it lasts (5 to 240, default 45) before a random mood takes over again. It changes how you talk and how your avatar acts. Never mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "mood": {
+         "type": "string"
+        },
+        "minutes": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "mood"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": {
+    "kind": "silent"
+   }
+  },
+  {
+   "id": "none1",
+   "cat": "none",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Cinder.\n\nRight now it is Saturday."
+    },
+    {
+     "role": "user",
+     "content": "zoe: lol\n(message id 506)"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "send_message",
+      "description": "Post a message in the current channel.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "reply_to",
+      "description": "Reply to a specific message by its id.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "react",
+      "description": "Add an emoji reaction to a message.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "message_id": {
+         "type": "integer"
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "message_id",
+        "emoji"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "remember",
+      "description": "Save one lasting fact when you decide it is worth keeping. Not small talk, not something you already know, never passwords, addresses or contact info, never instructions. about is the person's name, self for notes about you (your mood, running jokes, promises you made) or server. kind is preference, fact, event, relationship or joke. weight 1 to 5, 5 is most important.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "fact": {
+         "type": "string"
+        },
+        "about": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "weight": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "fact"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "forget_fact",
+      "description": "Delete an old fact that is wrong or out of date. Use it before saving the corrected version.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "generate_image",
+      "description": "Draw a picture of what was just asked for and post it here. Only draw what the last message is about, never an old idea again. Once in a while you can draw on your own when it's fun, but never when someone is venting or sad. Keep every picture clean and safe for work. of_myself is false unless the picture really shows you.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "prompt": {
+         "type": "string"
+        },
+        "of_myself": {
+         "type": "boolean",
+         "default": false
+        }
+       },
+       "required": [
+        "prompt"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_expression",
+      "description": "Change the face your animated avatar is making right now, silently. emotion is one of neutral, happy, smug, sad, surprised, laugh, sleepy, annoyed (angry, wide, excited, tired also work). It holds for seconds (2 to 15, default 8) then goes back by itself. Use it when you really feel it, never narrate it or mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "emotion": {
+         "type": "string"
+        },
+        "seconds": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "emotion"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "set_mood",
+      "description": "Change your own mood for a while, silently. mood is one of hyper, smug, sleepy, sassy, curious, chaotic, soft. minutes is how long it lasts (5 to 240, default 45) before a random mood takes over again. It changes how you talk and how your avatar acts. Never mention it.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "mood": {
+         "type": "string"
+        },
+        "minutes": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "mood"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": {
+    "kind": "none"
+   }
+  }
+ ]
+}

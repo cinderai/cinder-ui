@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2a1414">
+<title>Her screen</title>
+<style nonce="__NONCE__">__CSS__</style>
+</head>
+<body data-base="__BASE__" data-csrf="__CSRF__">
+<div id="top">
+<button type="button" id="s-back">Back</button>
+<strong id="s-title">Controlling her screen</strong>
+<span id="s-left" class="dim"></span>
+<span class="gap"></span>
+<button type="button" id="s-menu" aria-pressed="false">Selkies</button>
+<button type="button" id="s-full">Fullscreen</button>
+<button type="button" id="s-extend">+15 min</button>
+<button type="button" id="s-basic">Basic view</button>
+<button type="button" id="s-end" class="danger">End control</button>
+</div>
+<div id="stage">
+<iframe id="view" title="her screen" allow="fullscreen; clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe>
+<div id="msg" hidden><p id="msg-text"></p><div class="row"><button type="button" id="msg-back">Back</button><button type="button" id="msg-basic">Basic view</button></div></div>
+</div>
+<script nonce="__NONCE__">__JS__</script>
+</body>
+</html>

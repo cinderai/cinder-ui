@@ -1,0 +1,18 @@
+[Unit]
+Description=Cinder whisper server
+After=network-online.target
+
+[Service]
+User=ned
+WorkingDirectory=/srv/cinder/app/services
+EnvironmentFile=/srv/cinder/app/cinder.env
+Environment=HF_HOME=/srv/cinder/hf
+Environment=IMAGE_CHECKPOINT=/srv/cinder/checkpoints/animagine-xl-4.0.safetensors
+Environment=WHISPER_MODEL=small
+Environment=LD_LIBRARY_PATH=/srv/cinder/venv-services/lib/python3.12/site-packages/nvidia/cublas/lib:/srv/cinder/venv-services/lib/python3.12/site-packages/nvidia/cudnn/lib
+ExecStart=/srv/cinder/venv-services/bin/uvicorn whisper_server:app --host 127.0.0.1 --port 7871
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>Watch Cinder</title>
+<style nonce="__NONCE__">__CSS__</style>
+</head>
+<body data-client="__CLIENT__" data-test="__TEST__" data-dev="__DEV__">
+<header id="line"><span id="dot" class="off"></span><span id="doing">waking up...</span></header>
+<main>
+  <section id="tab-face" class="tab on">
+    <div id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas></div>
+    <div id="note" hidden></div>
+  </section>
+  <section id="tab-screen" class="tab">
+    <div id="screenbox">
+      <canvas id="vid" aria-label="her desktop, tap to fill the screen" hidden></canvas>
+      <img id="shot" alt="her desktop, tap to fill the screen" hidden draggable="false">
+      <button type="button" id="fill" aria-label="fill the screen" title="Fill the screen" hidden><span>&#9974;</span></button>
+    </div>
+    <p id="screen-note">her screen is off</p>
+    <div id="ask" role="alertdialog" aria-labelledby="ask-text" hidden>
+      <p id="ask-text"></p>
+      <div id="ask-btns">
+        <button type="button" data-d="approve">Approve and play</button>
+        <button type="button" data-d="always">Approve always</button>
+        <button type="button" data-d="deny" class="no">Deny</button>
+      </div>
+      <small id="ask-left"></small>
+    </div>
+  </section>
+  <section id="tab-chat" class="tab">
+    <div id="facts"></div>
+    <ol id="said"></ol>
+  </section>
+  <section id="tab-test" class="tab"><pre id="results">running...</pre></section>
+  <div id="cam" hidden>
+    <div id="cam-view"></div>
+    <div id="cam-btns">
+      <button type="button" id="cam-reset" aria-label="put her camera back top left" title="Reset position"><span>&#8634;</span></button>
+      <button type="button" id="cam-hide" aria-label="hide her camera" title="Hide"><span>&#10005;</span></button>
+    </div>
+  </div>
+  <button type="button" id="cam-show" hidden aria-label="show her camera" title="Show her camera"><span>&#9679;</span></button>
+</main>
+<nav id="tabs" aria-label="views">
+  <button type="button" data-tab="face" class="on">Face</button>
+  <button type="button" data-tab="screen">Screen</button>
+  <button type="button" data-tab="chat">Chat</button>
+</nav>
+<div id="gate" hidden><p id="gate-text"></p><button id="retry" type="button">Try again</button></div>
+<script nonce="__NONCE__">__SCENE__</script>
+<script nonce="__NONCE__">__JS__</script>
+<script nonce="__NONCE__">__CORE__</script>
+<script nonce="__NONCE__">__AVATAR__</script>
+</body>
+</html>

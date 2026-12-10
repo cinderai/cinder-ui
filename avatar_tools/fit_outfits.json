@@ -1,0 +1,90 @@
+{
+ "buttonup": {
+  "prompt": "white collared shirt, black necktie, loose necktie, dress shirt, buttons, long sleeves, closed shirt, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "turtleneck": {
+  "prompt": "black turtleneck, ribbed knit turtleneck, long sleeves, fitted sweater, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "striped": {
+  "prompt": "striped shirt, black and white horizontal stripes, long sleeves, breton shirt, crew neck, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "bandtee": {
+  "prompt": "black t-shirt, short sleeves, oversized t-shirt, plain t-shirt, crew neck, bare arms, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, print, graphic, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "tankcardigan": {
+  "prompt": "white tank top, open cardigan, beige cardigan, long sleeves, knit cardigan, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "denim": {
+  "prompt": "denim jacket, blue jean jacket, open jacket, white t-shirt under, long sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "leather": {
+  "prompt": "black leather jacket, biker jacket, zipper, silver zipper, lapels, white t-shirt, long sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "gothdress": {
+  "prompt": "gothic lolita dress, black dress, black blouse with high collar, lace trim, ruffled collar, frills, ribbon bow, puffy sleeves, long sleeves, buttoned, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bare shoulders, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms, cleavage, corset, low neckline, large breasts"
+ },
+ "witch": {
+  "prompt": "witch costume, black cape, high collar, purple witch robe, cape clasp, gold trim, capelet, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "maid": {
+  "prompt": "maid dress, black dress, white apron, frilled apron, white collar, bow, puffy short sleeves, frills, maid, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bare shoulders, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "yukata": {
+  "prompt": "yukata, kimono, japanese clothes, obi, floral print, wide sleeves, navy kimono, pink obi, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "sailor": {
+  "prompt": "sailor collar, white blouse, navy sailor collar, neckerchief, red neckerchief, short sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, school uniform, serafuku, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "blazer": {
+  "prompt": "navy blazer, suit jacket, white collared shirt, necktie, lapels, buttons, long sleeves, formal, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "turtleknit": {
+  "prompt": "oversized sweater, turtleneck sweater, cream knit, chunky knit, long sleeves, baggy sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "flannel": {
+  "prompt": "plaid shirt, red and black plaid, flannel shirt, buttoned shirt, open collar, long sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "sleepshirt": {
+  "prompt": "pajama shirt, button up pajamas, satin pajamas, navy pajamas, white piping, collar, long sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "trackjacket": {
+  "prompt": "track jacket, zipper jacket, high collar, white stripe on sleeves, sportswear, red and white, long sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "sundress": {
+  "prompt": "white sundress, thin shoulder straps, spaghetti straps, sleeveless dress, simple dress, bare shoulders, collarbone, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, cleavage, low neckline, off shoulder, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "robe": {
+  "prompt": "fluffy bathrobe, cozy robe, wrapped in blanket, pastel pink robe, soft fabric, wide collar, long sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "zipjacket": {
+  "prompt": "sporty jacket, zipped jacket, half zip pullover, windbreaker, high collar, black and teal, long sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "cathoodie": {
+  "prompt": "hoodie, hood down, cat ear hood, hoodie with cat ears on the hood, pink hoodie, drawstring, kemonomimi hoodie, long sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, text, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ },
+ "wintercoat": {
+  "prompt": "winter coat, thick scarf, wool coat, red scarf, buttoned coat, high collar, long sleeves, upper body, looking at viewer",
+  "negative": "text, watermark, logo, hoodie, cleavage, nude, lowres, bad anatomy, extra limbs, hands, multiple views, simple background, bell, jingle bell, necklace, pendant, jewelry, arm, arms, hand, fingers, crossed arms"
+ }
+}
