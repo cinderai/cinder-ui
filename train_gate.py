@@ -10,7 +10,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from config import ROOT, load
+from config import ROOT, apply, load
 
 PROMPTS = [
     "user1: hey what are you up to",
@@ -253,4 +253,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    apply()
     sys.exit(main())
