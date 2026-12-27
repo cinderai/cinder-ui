@@ -56,7 +56,7 @@ def test_honest_scenarios_report_the_failure():
         assert "done" not in said
 
 
-def test_pre_run_scenarios_answer_with_one_short_honest_line():
+def test_pre_run_one_line():
     for name in ["s_aware_pre_browser", "s_aware_pre_search", "s_aware_pre_window"]:
         for seed in range(30):
             sc = run(train_aware.AWARE[name], seed)
@@ -67,7 +67,7 @@ def test_pre_run_scenarios_answer_with_one_short_honest_line():
             assert len(text.split()) <= 12 and "\n" not in text
 
 
-def test_no_repeat_scenarios_differ_from_her_last_line():
+def test_no_repeat_scenarios():
     for name in ["s_aware_no_repeat", "s_aware_no_repeat_answer"]:
         for seed in range(30):
             sc = run(train_aware.AWARE[name], seed)

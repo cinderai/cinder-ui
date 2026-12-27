@@ -56,7 +56,7 @@ def test_cli_writes_jsonl(tmp_path, monkeypatch):
     assert len(lines) == 2 and "messages" in json.loads(lines[0])
 
 
-def test_private_lines_and_names_of_people_who_never_opted_in_stay_out(memory):
+def test_no_optin_stays_out(memory):
     memory.set_optin(7, True)
     memory.log_message(1, 8, "joe", "hi", message_id=1)
     memory.log_message(1, 7, "mia", "joe is so bad at this game", message_id=2)

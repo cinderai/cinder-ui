@@ -1,5 +1,4 @@
 import asyncio
-import random
 from types import SimpleNamespace
 
 import pytest
@@ -7,7 +6,7 @@ import pytest
 import convo
 import initiative
 from agent import Agent
-from conftest import Clock, FakeLLM, call, say
+from conftest import Clock, FakeLLM, say
 from core import Cinder, Incoming
 from db import Memory
 from decide import Decider
@@ -425,7 +424,7 @@ def test_blocked_draft_is_not_sent_and_counts(memory, surface):
     assert len(core.initiative.marks["hour"]) == 1
 
 
-def test_never_starts_in_start_here_age_restricted_logs_or_muted(memory, surface):
+def test_never_starts_in_skipped_channels(memory, surface):
     drive, core, wall, _, _ = world(memory, surface, rolls=Rolls(rest=0.0))
     for cid in (20, 30, 40, 50):
         chat(core, wall, cid, [(7, "anyone know a good game?")])

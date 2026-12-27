@@ -1,12 +1,12 @@
 # Cinder avatar atlas
 
-These tools build the puppet atlas the live avatar page draws: a cut-out `base.png` plus mouth visemes, eye states and a blush overlay, all registered to the base pixel for pixel. Ear, tail and hair polygons are also included so the viewer can sway them.
+These tools build the puppet atlas the live avatar page draws: a cut-out `base.png` plus mouth visemes, eye states and a blush overlay, all lined up with the base pixel for pixel. It also has ear, tail and hair polygons so the viewer can sway them.
 
 Output goes to `/srv/cinder/avatar/` on the bot host. A small copy of `atlas.json`, a preview and the QA sheet live in `avatar_assets/` in this repo.
 
 ## Files
 
-- `avatar_server.py`: a scratch image server on 127.0.0.1:7895. It loads the Animagine checkpoint through a copy of `services/image_server.py`, attaches the `cinderlook` LoRA once, and offers `/t2i` and `/inpaint`. Inpaint uses `StableDiffusionXLInpaintPipeline` built from the same components, so no inpainting model needs downloading.
+- `avatar_server.py`: a scratch image server on 127.0.0.1:7895. It loads the Animagine checkpoint through a copy of `services/image_server.py`, attaches the `cinderlook` LoRA once, and has `/t2i` and `/inpaint`. Inpaint uses `StableDiffusionXLInpaintPipeline` built from the same components, so no inpainting model needs downloading.
 - `start_server.sh`: copies the server code to `/srv/cinder/tmp/avatar` and starts it in a `systemd-run` scope capped at 4500M RAM and 2000M swap. It refuses to start unless at least 3500 MB of RAM and 8 GB of VRAM are free.
 - `candidates.py`: renders candidate portraits for a list of seeds and writes `sheet.jpg`. It holds the base prompt and waits while the live server (7870) is busy or RAM is under 2.5 GB.
 - `build_atlas.py`: does the rest, driven by `rig.json`.
@@ -21,7 +21,11 @@ bash start_server.sh
 /srv/cinder/venv-services/bin/python candidates.py /srv/cinder/tmp/avatar/cand 11 23 37 41
 ```
 
-Look at `cand/sheet.jpg`, then set `source` and `seed` in `rig.json`. The v2 base is `cand4/seed223.png` after two CPU touch-ups: `python3 ear_recolor.py seed223.png seed223_ears.png` turns the gray ear fur black and keeps the pink inside, then `python3 iris_paint.py seed223_ears.png seed223_clean.png` repaints both irises as smooth amber with a soft pupil and a highlight (the checkpoint keeps drawing flame-pattern irises). Polygons and iris ellipses in both scripts are for seed 223. Run `python3 ear_tone.py base.png base_toned.png` on the packed `base.png` (or on the source before `cut`) to give the ears a cool blue-black fur ramp, dusty pink inside and the hair's dark outline tone, while leaving light hair pixels over the ear base alone. That palette swap flattened the drawn shading and left a light strip and a seam where the ears meet the hair, so the live base now comes from `python3 ear_blend.py seed223.png base.png out.png` instead: it takes the ear pixels from the raw render (same line art and highlights as the hair), flood-fills each ear inside `ZONE` so hair over the ear base is never touched, and multiplies the fur toward charcoal by distance from the ear's base line (`FADE_START`/`FADE_END`), so the tips are dark and the base is the hair's own gray. Pink and dark lines keep their raw colors. Alpha and every pixel outside the ears stay the same, so the atlas does not need repacking. Then run:
+Look at `cand/sheet.jpg`, then set `source` and `seed` in `rig.json`. The v2 base is `cand4/seed223.png` after two CPU touch-ups: `python3 ear_recolor.py seed223.png seed223_ears.png` turns the gray ear fur black and keeps the pink inside, then `python3 iris_paint.py seed223_ears.png seed223_clean.png` repaints both irises as smooth amber with a soft pupil and a highlight (the checkpoint keeps drawing flame-pattern irises). Polygons and iris ellipses in both scripts are for seed 223. Run `python3 ear_tone.py base.png base_toned.png` on the packed `base.png` (or on the source before `cut`) to give the ears a cool blue-black fur ramp, dusty pink inside and the hair's dark outline tone, while leaving light hair pixels over the ear base alone. 
+
+I don't use that palette swap anymore, it flattened the shading and left a seam where the ears meet the hair. The live base comes from `python3 ear_blend.py seed223.png base.png out.png`. It takes the ear pixels from the raw render (same line art and highlights as the hair), flood-fills each ear inside `ZONE` so hair over the ear base is never touched, and multiplies the fur toward charcoal by distance from the ear's base line (`FADE_START`/`FADE_END`), so the tips are dark and the base is the hair's own gray. Pink and dark lines keep their raw colors. Alpha and every pixel outside the ears stay the same, so the atlas does not need repacking.
+
+Then run:
 
 ```
 py=/srv/cinder/venv-avatar/bin/python
@@ -38,16 +42,16 @@ What each step does:
 
 - `fix` repaints the polygons listed under `fixes` (it was used to remove an orange hair streak) and writes `build/base_rgb.png`.
 - `cut` removes the background with rembg's `isnet-anime` model.
-- `overlay` writes `build/overlay.jpg`, which shows every rect, polygon and pivot. Iterate on `rig.json` until they sit right.
+- `overlay` writes `build/overlay.jpg`, which shows every rect, polygon and pivot. Keep changing `rig.json` until they sit right.
 - `variants` inpaints each rect with the prompt changed for every listed seed. Pass names to redo only some of them, for example `variants laugh closed`.
 - `pack` picks the seed from `picks` and crops each rect. It rejects any crop whose border ring differs from the base by more than 6 levels on average, then writes the atlas.
 - `qa` writes `qa_sheet.jpg` and `demo.gif` to `/srv/cinder/avatar/`.
 
-When the server is no longer needed, stop it with `sudo systemctl stop <scope>`. `systemctl list-units 'run-*.scope'` lists the scopes.
+Stop the server when you're done: `sudo systemctl stop <scope>`. `systemctl list-units 'run-*.scope'` lists the scopes.
 
 The venv `/srv/cinder/venv-avatar` holds rembg, OpenCV, scikit-image and Pillow. Install with `TMPDIR=/srv/cinder/tmp` and `--cache-dir /srv/cinder/pipcache`.
 
-## Atlas contract notes
+## Atlas notes
 
 - All coordinates are in `base.png` pixels. Rect format is `[x, y, w, h]`.
 - Every variant file is exactly the size of its rect. Draw it at the rect's position over the base with a feathered mask of `feather` px.

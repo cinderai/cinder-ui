@@ -1,5 +1,3 @@
-import random
-
 PEOPLE = {
     "fade": (101, "Fade", True),
     "quill": (102, "Quill", False),

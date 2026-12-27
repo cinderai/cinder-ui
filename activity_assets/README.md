@@ -1,6 +1,6 @@
 # Cinder Activity assets
 
-Built by make/build.py (Pillow). Her art comes from /srv/cinder/avatar/base.png on the bot host, copied to /tmp/cw (set CINDER_SRC to change). make/sheet.py writes a contact sheet to /tmp/sheet.jpg.
+make/build.py (Pillow) draws all of these. Her art comes from /srv/cinder/avatar/base.png on the bot host, copied to /tmp/cw (set CINDER_SRC to change). make/sheet.py writes a contact sheet to /tmp/sheet.jpg.
 
 | File | Size | Where to upload |
 |---|---|---|
@@ -13,4 +13,4 @@ Built by make/build.py (Pillow). Her art comes from /srv/cinder/avatar/base.png 
 | screenshot_2_screen_1280x720.png | 1280x720 | Screenshot, Screen tab |
 | screenshot_3_chat_1280x720.png | 1280x720 | Screenshot, Chat tab |
 
-Video Preview (640x360 mp4, 0.5MB, 10s) is not made yet.
+Video Preview (640x360 mp4, 0.5MB, 10s) isn't made yet.

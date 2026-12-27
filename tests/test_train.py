@@ -1,7 +1,7 @@
 import subprocess
 
 from train_clean import clean_example, clean_examples
-from train_gate import State, do_rollback, enough_new, evaluate, gpu_idle, promote_adapter, write_modelfile
+from train_gate import State, do_rollback, enough_new, evaluate, gpu_idle, promote_adapter
 
 
 def ex(*pairs):

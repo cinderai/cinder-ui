@@ -1,4 +1,3 @@
-import os
 import subprocess, json, sys, time, os
 BASE="masterpiece, best quality, "
 R={

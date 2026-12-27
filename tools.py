@@ -521,7 +521,6 @@ class Tools:
             return None
 
     async def render(self, ctx, pid, prompt, mine, **extra):
-        last = None
         for attempt in (1, 2):
             try:
                 async with progress.watch(self.surface, ctx.channel_id, pid, self.image, "sfw"):
@@ -529,7 +528,6 @@ class Tools:
                         await self.gpu.ensure("image")
                     return await self.image.generate(prompt, self_portrait=mine, **extra)
             except Exception as err:
-                last = err
                 print("image attempt %d failed: %r" % (attempt, err), flush=True)
                 if attempt == 1:
                     await asyncio.sleep(8)

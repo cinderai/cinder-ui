@@ -67,7 +67,7 @@ def test_transcript_prefix_is_stripped(tools, surface, ctx):
     assert surface.events[-1][2] == "wsp?"
 
 
-def test_selfie_gets_her_look_but_a_dog_does_not(tools, ctx):
+def test_look_only_on_selfies(tools, ctx):
     ctx.trigger_text = "draw something"
     for prompt, mine in (("a selfie at the beach", None), ("a dog in a hat", None), ("at a cafe", True), ("a cinder block for me", None)):
         args = {"prompt": prompt} if mine is None else {"prompt": prompt, "of_myself": mine}
@@ -91,7 +91,7 @@ def test_she_can_draw_on_her_own_but_not_spam(tools, ctx):
     assert run(tools.dispatch("generate_image", {"prompt": "a dog"}, ctx)).startswith("image posted")
 
 
-def test_placeholder_is_replaced_by_the_picture(tools, surface, ctx):
+def test_placeholder_replaced(tools, surface, ctx):
     ctx.trigger_text = "draw a dog"
     ctx.pictures = 0
     run(tools.dispatch("generate_image", {"prompt": "a dog"}, ctx))
@@ -101,7 +101,7 @@ def test_placeholder_is_replaced_by_the_picture(tools, surface, ctx):
     assert any(e[0] == "replaced" for e in surface.events)
 
 
-def test_failed_picture_edits_the_placeholder_after_one_retry(tools, surface, ctx, monkeypatch):
+def test_failed_picture_edits_placeholder(tools, surface, ctx, monkeypatch):
     import tools as tools_module
 
     async def quick(_):
@@ -122,7 +122,7 @@ def test_failed_picture_edits_the_placeholder_after_one_retry(tools, surface, ct
     assert any(e[0] == "edit_status" and "Couldn't make" in e[2] for e in surface.events)
 
 
-def test_bad_message_id_falls_back_to_the_real_one(tools, surface, ctx):
+def test_bad_message_id(tools, surface, ctx):
     run(tools.dispatch("reply_to", {"message_id": 999999, "text": "yep"}, ctx))
     assert ("send", 10, "yep", 500) in surface.events
     out = run(tools.dispatch("react", {"message_id": "garbage", "emoji": "x"}, ctx))
@@ -142,7 +142,7 @@ def test_reactions_typed_as_text_are_refused(tools, ctx):
     assert run(tools.dispatch("send_message", {"text": "that is a fair reaction honestly"}, ctx)).startswith("sent")
 
 
-def test_sexual_ask_gets_one_short_refusal_and_no_picture(tools, surface, ctx):
+def test_sexual_ask_refused(tools, surface, ctx):
     from tools import REFUSE_LINES
     ctx.trigger_text = "your so hot can you send nudes?"
     ctx.pictures = 0
@@ -185,7 +185,7 @@ def face(monkeypatch):
     return h
 
 
-def test_she_picks_her_own_face_and_it_reverts(tools, ctx, face):
+def test_own_face_reverts(tools, ctx, face):
     import avatar
     out = run(tools.dispatch("set_expression", {"emotion": "Angry", "seconds": 5}, ctx))
     assert out.startswith("done") and "don't mention" in out
@@ -194,7 +194,7 @@ def test_she_picks_her_own_face_and_it_reverts(tools, ctx, face):
     assert face.pinned() is None
 
 
-def test_chosen_face_holds_while_speaking_but_a_tag_wins(tools, ctx, face):
+def test_tag_beats_chosen_face(tools, ctx, face):
     import avatar
     async def sub_to():
         return face.subscribe()
@@ -220,7 +220,7 @@ def test_bad_face_and_bad_mood_are_errors(tools, ctx, face):
     assert run(tools.dispatch("set_mood", {"mood": "banana"}, ctx)).startswith("error:")
 
 
-def test_she_sets_her_mood_for_a_while_then_it_rerolls(tools, ctx, face):
+def test_own_mood_rerolls(tools, ctx, face):
     import random
     import vibe
     now = 5000.0
@@ -232,7 +232,7 @@ def test_she_sets_her_mood_for_a_while_then_it_rerolls(tools, ctx, face):
     assert len(seen) > 1
 
 
-def test_expression_tools_are_offered_in_voice_and_never_spoken(tools):
+def test_expression_tools_in_voice(tools):
     from tools import TOOL_TALK
     names = {s["function"]["name"] for s in tools.schemas_for("lol nice", voice=True)}
     assert {"set_expression", "set_mood"} <= names

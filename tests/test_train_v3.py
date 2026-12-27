@@ -174,7 +174,7 @@ def ollama_tail(call, result):
             + "<|im_start|>assistant\n<think>\n\n</think>\n\n")
 
 
-def test_honest_render_matches_the_live_template_and_only_the_last_turn_is_supervised(built):
+def test_honest_render(built):
     tok = jinja_tok()
     items, hold, _, _ = built
     rows = honest(items) + honest(hold)

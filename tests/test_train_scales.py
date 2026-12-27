@@ -166,7 +166,7 @@ def test_v2_leaks_and_invalid_are_relative_to_the_base():
     assert ts.choose_scale_v2({"0.0": v(0.9), "1.0": v(0.99, 0, 1), "0.7": v(0.94), "0.5": v(0.9), "0.3": v(0.9)}) == 0.7
 
 
-def test_v2_falls_back_to_the_lowest_scale_when_nothing_matches_the_base():
+def test_v2_lowest_scale_fallback():
     assert ts.choose_scale_v2({"0.0": v(0.95), "1.0": v(0.80), "0.7": v(0.85), "0.5": v(0.93), "0.3": v(0.9)}) == 0.3
     assert ts.choose_scale_v2({"0.0": v(0.95), "1.0": v(0.94), "0.7": v(0.80), "0.5": v(0.80), "0.3": v(0.8)}) == 1.0
     assert ts.choose_scale_v2({"0.0": v(0.9, 0), "1.0": v(0.99, 5), "0.7": v(0.99, 3), "0.5": v(0.99, 2), "0.3": v(0.9, 0, 2)}) == 0.3

@@ -3,7 +3,6 @@ import base64
 import json
 from types import SimpleNamespace
 
-import pytest
 from aiohttp.test_utils import TestClient, TestServer
 
 import web

@@ -103,7 +103,6 @@ def bokeh(w, h, rng, count=18, region=None, color=AMBER, alpha=60):
 
 def vignette(img, strength=0.75):
     w, h = img.size
-    m = 1 - radial(w, h, w / 2, h / 2, w * 0.8, h * 0.95, 1.0) * 0
     y, x = np.mgrid[0:h, 0:w]
     d = np.sqrt(((x - w / 2) / (w * 0.62)) ** 2 + ((y - h / 2) / (h * 0.62)) ** 2)
     v = 1 - np.clip(d - 0.45, 0, 1) * strength

@@ -2,9 +2,9 @@
 
 People in her voice channel press the Activities button, pick Cinder, and get three tabs:
 
-- **Face**: her animated avatar, same art and code as the OBS Cinder Cam (`ui/avatar-core.js` + `ui/avatar.js`), driven by her live speech events (mood, expression, lip sync).
-- **Screen**: a live view of her own desktop (`:2`), H.264 video over a WebSocket (30 fps, 16:9 up to 1280x720), with still JPEGs about once a second as the fallback. Off unless the owner allows it *and* she turns it on. Blanked whenever something private or sexual is open.
-- **Chat**: what she's doing right now (from her life sim or her desktop), her mood, whether she's in voice, and the last few things she said out loud.
+- Face: her animated avatar, same art and code as the OBS Cinder Cam (`ui/avatar-core.js` + `ui/avatar.js`), driven by her live speech events (mood, expression, lip sync).
+- Screen: a live view of her own desktop (`:2`), H.264 video over a WebSocket (30 fps, 16:9 up to 1280x720), with still JPEGs about once a second as the fallback. It's off until the owner allows it and she turns it on. Blanked whenever something private or sexual is open.
+- Chat: what she's doing right now (from her life sim or her desktop), her mood, whether she's in voice, and the last few things she said out loud.
 
 The frontend lives here in `ui/` (`activity.html`, `activity.css`, `activity.js`, `vendor/discord-sdk.js`). The backend is in the C# bot: `cinder-cs/src/Cinder.Web/Activity.cs` (logic), `ActivityRoutes.cs` (routes), `ActivityDev.cs` (dev stage), tests in `cinder-cs/tests/Cinder.Tests/ActivityTests.cs`. The Python bot doesn't serve it.
 
@@ -24,7 +24,7 @@ App: Cinder, application id `1500000000000000116`.
 6. **Activities > Settings**: set supported platforms (web, desktop, mobile all work) and the age rating. Leave it unverified/private; only people in her server can log in anyway.
 7. Add the Caddy block below on your reverse proxy, then restart the C# bot.
 8. In the dashboard (owner only), the activity is on by default; the **screen** is off until you allow it: `POST /cinder/api/activity/screen {"on": true}`. She (or you) then turns her stream on: `POST /cinder/api/activity/live {"on": true}`.
-9. Join her voice channel, press the rocket (Activities) button, pick Cinder. To test without trust issues first, open `/activity/selftest` the same way (see "selftest" below).
+9. Join her voice channel, press the rocket (Activities) button, pick Cinder. To test it first, open `/activity/selftest` the same way (see "selftest" below).
 
 ## Caddy block for the reverse proxy
 
@@ -107,7 +107,7 @@ Headers on everything under `/activity`: CSP `default-src 'none'; script-src 'se
 - `/activity/selftest?mock=1` (or launched from Discord as `/activity/selftest` via a second URL mapping) logs in and checks: token, status, forged token refused, frame without a token refused, frame endpoint, face art, event stream hello, CSP blocks eval, framed or not.
 - Rebuild the SDK bundle: `scripts/build_discord_sdk.sh` (pins `@discord/embedded-app-sdk@2.5.0`, bundles with esbuild into `ui/vendor/discord-sdk.js`).
 
-## Needs a live check
+## Still have to check live
 
 - The URL mapping target and whether Discord keeps or drops the trailing slash (both work, check the page loads).
 - `authorize` with `prompt: "none"` on first launch (Discord shows the consent popup once).
@@ -118,9 +118,9 @@ Headers on everything under `/activity`: CSP `default-src 'none'; script-src 'se
 
 ## Phone and desktop layout
 
-- `body[data-mode]` is set by `ActivityPure.layoutMode` (top of `ui/activity.js`, unit tests in `tests/activity_pure.test.js`): `stack` (header, content, tab bar at the bottom), `rail` (landscape phone, height 480 or less: tab bar is a column on the right), `pip` (height or width 240 or less: no header, compact 32px tabs).
+- `body[data-mode]` is set by `ActivityPure.layoutMode` (top of `ui/activity.js`, unit tests in `tests/activity_pure.test.js`): `stack` (header, content, tab bar at the bottom), `rail` (phone held sideways, height 480 or less: tab bar is a column on the right), `pip` (height or width 240 or less: no header, 32px tabs).
 - Tabs are 44px (32px in pip). Safe-area insets on all sides. `100dvh`. Inside a frame (Discord) pinch zoom is off.
 - Face: the stage is fitted to its tab by JS, the canvas buffer is `css height x min(devicePixelRatio, 2)` and capped at 1M pixels. The avatar loop (`AvatarApp.pause`) only runs on the Face tab while the page is visible. fps 60 desktop, 30 phone or pip, 15 with reduced motion (which also turns avatar motion off).
 - Screen: the video (or still frames) only runs while the Screen tab is open and the page is visible. The picture is 16:9, full width, letterboxed, at the top of the tab on portrait phones. Tap the picture or the 44px corner button to fill the page (header and tabs hide; on a portrait phone it turns sideways), tap again or Esc to leave.
-- `/activity/selftest` also measures the layout here and in iframes at 10 sizes (320x568 up to 1920x1080, landscape, pip). The iframes need `frame-src 'self'` and `frame-ancestors 'self'` in the activity CSP on the selftest page; without them it says so and only checks the current window.
-- Files are unchanged (`activity.html`, `activity.css`, `avatar-core.js`, `avatar.js`, `activity.js`); no new file, so `pageFiles` in `ActivityRoutes.cs` stays. `avatar.js` gained `AvatarApp.pause(on)`.
+- `/activity/selftest` also measures the layout here and in iframes at 10 sizes (320x568 up to 1920x1080, sideways and pip too). The iframes need `frame-src 'self'` and `frame-ancestors 'self'` in the activity CSP on the selftest page; without them it says so and only checks the current window.
+- The page is `activity.html`, `activity.css`, `avatar-core.js`, `avatar.js` and `activity.js`. A new file also has to go in `pageFiles` in `ActivityRoutes.cs`.

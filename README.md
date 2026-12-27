@@ -1,17 +1,19 @@
-# Cinder (Python side and UI)
+<h1 align="center">🐱 Cinder UI 🐱</h1>
 
-Cinder is a Discord bot with a personality: a gray-haired cat girl who chats, reacts, draws, joins voice and uses her own desktop. This repo is the original Python bot plus everything the live C# bot (repo `cinder`) still takes from here:
+<p align="center"><b>the Python side of Cinder, plus her dashboard</b></p>
+
+Cinder is my Discord bot, a gray-haired cat girl who chats, draws, joins voice and has her own desktop. This was the whole bot once. The live one is C# now (repo `cinder`), but it still takes a lot from here:
 
 - `ui/`: the dashboard, Discord Activity, watch and screen pages (plain HTML/CSS/JS, served by the C# bot from `CINDER_UI`)
 - `persona.md`, `appearance.md`, `look.txt`, `desktop_apps.json`: her persona and picture prompts, read at runtime
 - `services/`: the GPU side HTTP services (image generation, Whisper, TTS) with their systemd units
 - `train_*.py`: the weekly LoRA training pipeline (export, cleaning, recipe, QLoRA training, merge to GGUF, eval gate)
 - `avatar_tools/`, `activity_assets/`, `scene_assets/`: asset builders for the animated avatar and the Activity art
-- the Python bot itself (`main.py`, `core.py`, `agent.py`, ...), which the C# port matches behaviour for behaviour (see `cinder/PARITY.md`); the C# tests and parity runner read this repo from `../cinder-ui`
+- the Python bot itself (`main.py`, `core.py`, `agent.py`, ...), which the C# port copies exactly (see `cinder/PARITY.md`). Its tests and parity runner read this repo from `../cinder-ui`
 
 ## How the cinderai repos fit together
 
-Cinder is one bot split over three repos. Think of it as a brain, her face and toolbox, and a pair of hands in the browser.
+Cinder is one bot in three repos, and a fourth one that installs them.
 
 ```
                  Discord (chat + voice)
@@ -51,21 +53,19 @@ Running them together, on one machine:
 3. Build and start the bot from `cinder` (`scripts/build.sh`, then run `publish/cinder` with a filled-in `cinder.env`). It serves the dashboard and opens the bridge.
 4. Load `cinder-browser` as an unpacked extension in Brave on her desktop and point it at `ws://127.0.0.1:8000`.
 
-The full picture is in `cinder/docs/ARCHITECTURE.md`.
-
-More on how this repo connects to the bot: [cinder/docs/ARCHITECTURE.md](https://github.com/cinderai/cinder/blob/main/docs/ARCHITECTURE.md).
+How this repo connects to the bot is in [cinder/docs/ARCHITECTURE.md](https://github.com/cinderai/cinder/blob/main/docs/ARCHITECTURE.md).
 
 ## Branches and release channels
 
 | Channel | Branch | Installer gets | What it means |
 |---|---|---|---|
 | Stable | `main` | branch `main` | the one to run. Only gets what already sat on beta |
-| Beta | `beta` | branch `beta` | testing. Should work, can have rough edges |
+| Beta | `beta` | branch `beta` | testing. Should work, mostly |
 | Dev | `dev` | branch `dev` | newest stuff, may break |
 
 Changes go feature branch -> PR into `dev` -> PR `dev` into `beta` -> PR `beta` into `main`. A push to any of the three runs CI. cinder-ui has no release builds: the installer takes the branch tarball that matches the channel.
 
-The channels line up across the repos: `cinder`, `cinder-ui`, `cinder-browser` and `cinder-installer` all have the same three branches, so a dev bot goes with dev cinder-ui and the dev extension. The installer uses stable unless you pick beta or dev, for everything or per part.
+All four repos have the same three branches, so a dev bot goes with dev cinder-ui and the dev extension. The installer uses stable unless you pick beta or dev, for everything or per part.
 
 ## Architecture
 
@@ -92,7 +92,7 @@ Export training data: `.venv/bin/python -I train_export.py out.jsonl`. Only peop
 
 ## Configuration
 
-Tokens, keys and addresses are in `cinder.env`. How she behaves is in `cinder.toml`, which is optional. The bot in `cinder` and everything here can share both, and both repos ship the same `cinder.env.example` and `cinder.toml.example`, which explain each setting in one line. The walkthrough and a table of every setting are in [docs/CONFIG.md in cinder](https://github.com/cinderai/cinder/blob/main/docs/CONFIG.md), and [docs/CUSTOMIZE.md](https://github.com/cinderai/cinder/blob/main/docs/CUSTOMIZE.md) has examples to copy.
+Tokens, keys and addresses are in `cinder.env`. How she behaves is in `cinder.toml`, which is optional. The bot in `cinder` and everything here can share both. The example files (`cinder.env.example` and `cinder.toml.example`, same ones in both repos) explain each setting in one line. The full table is in [docs/CONFIG.md in cinder](https://github.com/cinderai/cinder/blob/main/docs/CONFIG.md), and [docs/CUSTOMIZE.md](https://github.com/cinderai/cinder/blob/main/docs/CUSTOMIZE.md) has examples to copy.
 
 The services and training here use what they need from those files. The old Python bot only follows the older settings. Her name, channels and tool limits only work in the C# bot, and `cinder config check` is the full check for them.
 
@@ -104,7 +104,7 @@ lists every problem at once and shows which features are on and why, without pri
 
 Never commit `cinder.env` or `data/`.
 
-Example values use placeholders: `example.com` / `example.net` hosts, `198.51.100.x` and `192.168.10.x` addresses, `ned` as the owner's name and login, `cinder-host` as the machine she runs on.
+The example values are fake: `example.com` / `example.net` hosts, `198.51.100.x` and `192.168.10.x` addresses, `ned` as the owner's name and login, `cinder-host` as the machine she runs on.
 
 ## License
 
@@ -141,7 +141,7 @@ Whisper (WHISPER_URL, default :7871): POST /transcribe with a WAV body, gives ba
 
 TTS (TTS_URL, default :7872): POST /speak with json {"text", "voice"?, "pitch"?, "tempo"?, "length"?}, gives back 48 kHz WAV bytes. Piper on CPU (female British voice) then an ffmpeg pitch chain (lower pitch). Env: TTS_VOICE, TTS_PITCH, TTS_TEMPO, TTS_LENGTH_SCALE, PIPER_DIR.
 
-Ollama goes through /api/chat with tools, keep_alive 0 to unload. A whole turn gets LLM_TIMEOUT seconds (default 90). If the brain is down or too slow and someone pinged her, she says "brain lagging, one sec" at most once a minute per channel and stops typing.
+Ollama goes through /api/chat with tools, keep_alive 0 unloads it. A whole turn gets LLM_TIMEOUT seconds (default 90). If the brain is down or too slow and someone pinged her, she says "brain lagging, one sec" at most once a minute per channel and stops typing.
 
 ## Commands
 
@@ -182,13 +182,13 @@ She can change her own status (playing, listening, watching or custom), bio (the
 
 ## Screen sharing
 
-Two tools, screenshot and screen_clip (3 to 15 seconds, mp4, h264, max 1280 wide, under 8 MB), grab the desktop with ffmpeg x11grab and post the file in the channel. Real Go Live is not possible: bots can't stream video in Discord, and I won't automate a user account. This is the allowed version.
+Two tools, screenshot and screen_clip (3 to 15 seconds, mp4, h264, max 1280 wide, under 8 MB), grab the desktop with ffmpeg x11grab and post the file in the channel. Real Go Live isn't possible, bots can't stream video in Discord and I won't automate a user account.
 
 The desktop shown is her own display (DESKTOP_DISPLAY, default :2), not mine on :0/:1. SCREEN_DISPLAY (and SCREEN_XAUTH) overrides it if I ever want something else shown. Still only turn it on when that's OK: `/cinder screen on|off|status` (toggle is owner only, status works for everyone). It starts off and she refuses while it is off. Max one capture per 30 seconds per server, and every capture is written to the screen_log table (who, when, channel).
 
 ## Watching shared screens and cameras
 
-Discord gives bots no way to receive other people's screenshares or cameras, so this is the opt-in route: a person opens `/cinder/watch` (served by `web_watch.py`, any gate login that is on the watch list, default deny, the owner always) and shares a screen or camera with the browser's `getDisplayMedia` / `getUserMedia`. The page sends one small JPEG (max 768 px, under 300 KB) every few seconds with a per-session token and the CSRF header. A red bar and a Stop button show while she is watching, and sharing ends on Stop, after `WATCH_IDLE_SECS` (120) without frames, after `WATCH_MAX_MINUTES` (180), or when the owner switches it off.
+Discord gives bots no way to receive other people's screenshares or cameras, so people have to opt in: they open `/cinder/watch` (served by `web_watch.py`, any gate login that is on the watch list, default deny, the owner always) and share a screen or camera with the browser's `getDisplayMedia` / `getUserMedia`. The page sends one small JPEG (max 768 px, under 300 KB) every few seconds with a per-session token and the CSRF header. A red bar and a Stop button show while she is watching, and sharing ends on Stop, after `WATCH_IDLE_SECS` (120) without frames, after `WATCH_MAX_MINUTES` (180), or when the owner switches it off.
 
 - Frames live only in RAM (the last 3 per session), are never written to disk, never posted, never sent anywhere else and never used for training. Only a short text note stays, and only while the session is live.
 - `watch.py` runs a throttled loop (a look at most every 12 s, only when the picture changed enough). It asks a small vision model through Ollama (`VISION_MODEL`, default `qwen2.5vl:3b`, empty turns it off) loaded through the GpuManager as `vision`. The description goes into her notes as "what you can see", and the `watch_screen` tool reads it. A big change also raises her chance to speak up in voice (`initiative.chance`).
@@ -204,7 +204,7 @@ On cinder-host she has her own user `cinder` and her own desktop on :2 (Xvfb + X
 - desktop_windows, desktop_focus, desktop_close_window (by part of the title)
 - desktop_open: only apps in desktop_apps.json (browser, terminal (xterm), files (thunar), editor, vesktop, steam and game (also steam); DESKTOP_APPS points somewhere else). Apps start as user cinder through the same sandbox as run_command, never as the bot's user
 
-They only show up when the message says things like computer, desktop, screen, open, browser, click, type, window, terminal, pc or machine. Everything she types comes from the model so it's treated as untrusted: text that looks like a Discord token, sk- key, GitHub/Slack/AWS key, private key or one of her own secrets is refused, and super combos, ctrl+alt+F-keys, ctrl+alt+Delete/BackSpace and XF86 keys are blocked. What she reads off the screen is labelled untrusted too. Max 30 actions a minute and 200 an hour per server, and every action goes in the desktop_log table (recent_actions() in desktop.py for the dashboard). `/cinder desktop on|off|status` (owner only, starts on) is the kill switch, every tool refuses while it's off.
+They only show up when the message says things like computer, desktop, screen, open, browser, click, type, window, terminal, pc or machine. Everything she types comes from the model so it's treated as untrusted: text that looks like a Discord token, sk- key, GitHub/Slack/AWS key, private key or one of her own secrets is refused, and super combos, ctrl+alt+F-keys, ctrl+alt+Delete/BackSpace and XF86 keys are blocked. What she reads off the screen counts as untrusted too. Max 30 actions a minute and 200 an hour per server, and every action goes in the desktop_log table (recent_actions() in desktop.py for the dashboard). `/cinder desktop on|off|status` (owner only, starts on) is the kill switch, every tool refuses while it's off.
 
 Env: DESKTOP_DISPLAY (default :2), DESKTOP_XAUTH (if the display needs one), DESKTOP_APPS (default desktop_apps.json).
 
@@ -265,13 +265,13 @@ While it runs the page polls every 3 s and shows the last 300 lines of its outpu
 
 Get the base model first, not run yet: `scripts/get_base_model.sh [hf repo]` downloads into /srv/cinder/models with huggingface-cli (finished files are skipped, so running it again resumes) and prints the TRAIN_BASE_PATH line to put in cinder.env.
 
-Honest limits:
+What's bad about it:
 
 - the card is 16 GB and shared with everything. A 4-bit 8B QLoRA wants about 9 GB on its own, so the LLM, image and whisper models have to be off it
 - on this GPU that's hours, not minutes. I haven't timed a real run yet. Two epochs over a few thousand examples is a long afternoon
 - the whole time Cinder has no brain. She doesn't answer in chat or voice (the ping fallback "brain lagging" still works), pictures fail, voice can't transcribe
 - the adapter only works on the exact weights it was trained on. If LOCAL_MODEL is an abliterated model, TRAIN_BASE_PATH has to be the HF folder of that same abliterated model, not the original. Training on the original and stacking the adapter on an abliterated model makes garbage
-- the Ollama step is the weakest link. Ollama's docs only list Llama, Mistral and Gemma for safetensors ADAPTER lines, so with a Qwen3 base `ollama create` may refuse the adapter after the training already ran. If it does, the adapter has to go through llama.cpp's convert_lora_to_gguf.py first. Not built, not tested
+- the Ollama step is the shaky one. Ollama's docs only list Llama, Mistral and Gemma for safetensors ADAPTER lines, so with a Qwen3 base `ollama create` may refuse the adapter after the training already ran. If it does, the adapter has to go through llama.cpp's convert_lora_to_gguf.py first. Not built, not tested
 - a promoted model isn't used until LOCAL_MODEL says so and she restarts. The tab shows when they differ
 
 Env: TRAIN_BASE_PATH, TRAIN_MIN_MESSAGES (300), TRAIN_PYTHON (the bot's python, set it if the training libraries live in another venv), TRAIN_DISK_PATH (/srv/cinder), TRAIN_MIN_DISK_GB (10), TRAIN_MIN_VRAM_MB (9000).
@@ -290,11 +290,17 @@ VOICE_DEBUG=1 turns on debug logs for the voice gateway, voice state and voice_r
 
 convo.py and initiative.py.
 
-**Follow ups.** When she answers someone, a window opens in that channel (or voice channel): 150 s after her last line, 6 min max per chain (CONVO_SECS, CONVO_MAX_SECS). In that window the same person doesn't need her name. Someone else counts too if they post right after her, within 20 s or with a reply-ish start (you, yeah, lol, what, a question). If they @ someone else, reply to someone else's message, or name another person from the chat, it doesn't count. Anything in between asks the decider model one yes/no: is this a reply to Cinder. A follow up gets a soft note ("they're probably still talking to you, stay quiet if it wasn't for you"), never the forced retry, rescue or lag line that pings get. In voice only the same speaker counts and all the old anti chatter rules (short lines, 3 replies a minute, stale replies) still apply.
+### Follow ups
 
-**Unprompted replies.** The decider gets a chattier hint (questions to the room, jokes, news, things that invite a reaction), the per channel cooldown is 45 s, and she gets at most TALK_REPLIES (4) unprompted replies per channel per 10 min. Never in #start-here, age-restricted channels, or when someone is venting. Sometimes her notes say to just react with an emoji (TALK_REACT, 0.3) or end on a follow-up question (0.25).
+When she answers someone, a window opens in that channel (or voice channel): 150 s after her last line, 6 min max per chain (CONVO_SECS, CONVO_MAX_SECS). In that window the same person doesn't need her name. Someone else counts too if they post right after her, within 20 s or with a reply-ish start (you, yeah, lol, what, a question). If they @ someone else, reply to someone else's message, or name another person from the chat, it doesn't count. Anything in between asks the decider model one yes/no: is this a reply to Cinder. A follow up gets a soft note ("they're probably still talking to you, stay quiet if it wasn't for you"), never the forced retry, rescue or lag line that pings get. In voice only the same speaker counts and all the old anti chatter rules (short lines, 3 replies a minute, stale replies) still apply.
 
-**Initiative.** A loop runs every INITIATIVE_TICK (10 s). The tick is cheap: no LLM, it reads an in-memory activity cache fed by every message. Per channel the chance is INITIATIVE_BASE (0.004) times "moment" multipliers, capped at INITIATIVE_MAX_P (0.12):
+### Unprompted replies
+
+The decider gets a chattier hint (questions to the room, jokes, news, things that invite a reaction), the per channel cooldown is 45 s, and she gets at most TALK_REPLIES (4) unprompted replies per channel per 10 min. Never in #start-here, age-restricted channels, or when someone is venting. Sometimes her notes say to just react with an emoji (TALK_REACT, 0.3) or end on a follow-up question (0.25).
+
+### Initiative
+
+A loop runs every INITIATIVE_TICK (10 s). The tick is cheap: no LLM, it reads an in-memory activity cache fed by every message. Per channel the chance is INITIATIVE_BASE (0.004) times "moment" multipliers, capped at INITIATIVE_MAX_P (0.12):
 
 - good: a question to the room x4, laughing or emoji bait x3, news or a hot take x3, a topic from her notes or running jokes x2.5, a new person x2 (all when the last message is 10 to 45 s old), a lull 20 to 60 s after a burst of 3+ messages x3
 - bad: last message is hers, someone venting in the last 10 min, two people talking to each other with @s or replies (0), a wall of text x0.1, under 10 s old x0.2, a busy channel x0.3
@@ -304,11 +310,17 @@ When 2+ people in the last 3 min are on an opinion topic (favorites, rankings, t
 
 Only when the dice pass does she make one LLM call that returns SKIP or one line. SKIP backs that channel off 10 min (INITIATIVE_BACKOFF). The line goes through send_message, so every filter applies, plus a strict @everyone/role check and her last 10 own lines anywhere as things not to repeat. A sent line sets the channel gap (INITIATIVE_GAP, 40 min), and sent or blocked lines count toward INITIATIVE_PER_HOUR (3). She never starts in #start-here, age-restricted, log/bot/rules style channels, channels in INITIATIVE_SKIP (comma separated ids) or channels where she can't send.
 
-**Voice.** If 2+ humans have been in a voice channel she can connect and speak in for 3 min (INITIATIVE_CROWD_SECS), she isn't in voice, and the join cooldown is over (INITIATIVE_JOIN_HOURS 3, doubled after she got made to leave), she joins with INITIATIVE_JOIN_P (0.02) per tick and says a short hello 30% of the time. In voice with 2+ humans she can speak first with INITIATIVE_VOICE_P (0.01) times the same moment signals (here a long story is a good moment), one line per 5 min, 6 an hour. When someone joins her channel she greets them by display name 20% of the time (names with slurs or sexual words are skipped). She leaves by herself when nobody is left. There's no separate voice test mode flag, so the maintenance file, the talk switch and quiet mode are what stop it.
+### Joining voice
 
-**Quiet mode.** Saying shut up, be quiet, stop talking, go away, leave us alone or mute to her (by name or in a follow up) turns off unprompted replies, follow ups and initiative everywhere for 2 h (TALK_QUIET_SECS). She says one short ok unless it was rude. If it came from her voice channel she leaves voice. Pings still get answered. Anyone saying "you can talk again" or "unmute" ends it, "come back" works when said to her.
+If 2+ humans have been in a voice channel she can connect and speak in for 3 min (INITIATIVE_CROWD_SECS), she isn't in voice, and the join cooldown is over (INITIATIVE_JOIN_HOURS 3, doubled after she got made to leave), she joins with INITIATIVE_JOIN_P (0.02) per tick and says a short hello 30% of the time. In voice with 2+ humans she can speak first with INITIATIVE_VOICE_P (0.01) times the same moment signals (here a long story is a good moment), one line per 5 min, 6 an hour. When someone joins her channel she greets them by display name 20% of the time (names with slurs or sexual words are skipped). She leaves by herself when nobody is left. There's no separate voice test mode flag, so the maintenance file, the talk switch and quiet mode are what stop it.
 
-**Controls.** The talk switch off also stops the old unprompted decider replies, so with it off she only answers pings and follow ups. `/cinder talk status` shows the switch, preset, caps, today's counts and the next possible start. Owner: on, off, quiet (base x0.3, 90 min gap), normal, chatty (base x2.5, 15 min gap, 8 an hour). The Server tab has a Talkativeness card with the same switch, presets, quiet mode with an end button, editable caps (starts an hour 0-12, gap 5-240 min, replies 0-10, react chance 0-1), every number read only, and the last 20 initiative_log rows. initiative_log keeps time, kind, channel, ok and reason, never message text. Counters live in gate_state (talk_marks) so restarts don't reset caps.
+### Quiet mode
+
+Saying shut up, be quiet, stop talking, go away, leave us alone or mute to her (by name or in a follow up) turns off unprompted replies, follow ups and initiative everywhere for 2 h (TALK_QUIET_SECS). She says one short ok unless it was rude. If it came from her voice channel she leaves voice. Pings still get answered. Anyone saying "you can talk again" or "unmute" ends it, "come back" works when said to her.
+
+### Controls
+
+The talk switch off also stops the old unprompted decider replies, so with it off she only answers pings and follow ups. `/cinder talk status` shows the switch, preset, caps, today's counts and the next possible start. Owner: on, off, quiet (base x0.3, 90 min gap), normal, chatty (base x2.5, 15 min gap, 8 an hour). The Server tab has a Talkativeness card with the same switch, presets, quiet mode with an end button, editable caps (starts an hour 0-12, gap 5-240 min, replies 0-10, react chance 0-1), every number read only, and the last 20 initiative_log rows. initiative_log keeps time, kind, channel, ok and reason, never message text. Counters live in gate_state (talk_marks) so restarts don't reset caps.
 
 ## Face cam
 

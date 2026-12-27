@@ -24,7 +24,7 @@ from config import Config
 from core import Cinder, Incoming, NAME_ONLY
 from db import Memory
 from decide import Decider
-from llm import LLMError, OllamaClient
+from llm import OllamaClient
 from memory import Reflector, private
 from profiles import add_pronouns
 from tools import AI_TELLS, SPICY, Tools, parrots, squash

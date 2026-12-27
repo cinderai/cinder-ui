@@ -10,7 +10,6 @@ import tools as T
 from conftest import Clock, FakeLLM, FakeSurface, call, say
 from agent import Agent
 from core import Cinder, Incoming
-from db import Memory
 from decide import Decider
 from messaging import DiscordDirectory, Messaging, dms_command, messaging_command, nodm_command, parse_request, recent_messages
 from tools import FENCE_END, RunContext, Tools
@@ -447,7 +446,7 @@ def test_relay_expires_after_a_day(rig):
     assert run(rig.mess.on_dm(JOE, "joe", "late answer")) is None
 
 
-def test_relay_unreachable_requester_gets_pointer_without_content(rig):
+def test_relay_unreachable_pointer(rig):
     go(rig, "dm_user", {"user": "joe", "text": "if you like it", "expect_reply": True}, ctx_for("ask joe if you like it"))
     rig.memory.set_state("nodm:%d" % MIA, "1")
     assert run(rig.mess.on_dm(JOE, "joe", "my secret answer")) is False
@@ -828,7 +827,7 @@ def test_discord_directory_dm_has_no_pings_and_maps_errors():
         run(d.dm(31337, "x"))
 
 
-def test_bot_routes_dms_to_relay_and_ignores_everything_else():
+def test_bot_routes_dms():
     got = []
 
     class Mess:

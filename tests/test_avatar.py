@@ -8,7 +8,6 @@ import subprocess
 import sys
 import wave
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 from aiohttp.test_utils import TestClient, TestServer
@@ -19,7 +18,7 @@ import vibe
 import web
 import web_avatar
 from test_dash import KEY, csrf_for, dash
-from test_voice import LOUD, FakeLink, make
+from test_voice import LOUD, make
 from conftest import Clock
 
 HERE = Path(__file__).resolve().parent

@@ -4,7 +4,7 @@ import pytest
 
 from conftest import Clock, FakeSurface
 from db import Memory
-from profiles import AVATAR_MIN, Profile, check_text, profile_command
+from profiles import AVATAR_MIN, Profile, profile_command
 from test_web import Session, image, resolve
 from tools import RunContext, Tools
 from webtools import Fetcher, web_command

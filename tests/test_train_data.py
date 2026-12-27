@@ -1,6 +1,4 @@
 import json
-import random
-import sys
 from pathlib import Path
 
 import pytest
@@ -50,7 +48,7 @@ def build(examples=(), **kw):
     return train_data.build_set(list(examples), TOOLS, RULES, **kw)
 
 
-def test_synthetic_covers_many_scenarios_and_validates_against_schemas():
+def test_synthetic_scenarios():
     from train_scales import schema_valid
 
     items, stats = build(full=True)
@@ -83,7 +81,7 @@ def test_synthetic_shapes_multi_tool_silent_and_ids():
     assert any(c["arguments"]["of_myself"] is True for c in img)
 
 
-def test_notes_use_the_bot_format_and_never_leak_into_targets():
+def test_notes_format_no_leak():
     items, _ = build()
     block = [i for i in items if "Your own notes" in i["messages"][0]["content"]]
     assert block
@@ -98,7 +96,6 @@ def test_notes_use_the_bot_format_and_never_leak_into_targets():
 
 
 def test_leak_guard_drops_notes_rules_and_banned_words():
-    names = [t["function"]["name"] for t in TOOLS]
     notes = "Right now it is Saturday.\n\nYour own notes, things you remember (x):\n- (mia) likes strawberry milk and long walks at night"
     sys = "persona\n\n" + RULES + "\n\n" + notes
     ok = real("sure thing", sys=sys)
@@ -133,7 +130,7 @@ def test_mix_caps_dedupe_and_user_share():
     assert [i["messages"] for i in build(exs)[0]] == [i["messages"] for i in items]
 
 
-def test_text_examples_get_tools_and_prompt_has_no_final_assistant():
+def test_text_examples_get_tools():
     items, _ = build([real("ok then", kind="text")])
     t = [i for i in items if i["kind"] == "text"][0]
     assert t["messages"][-1]["role"] == "user" and t["tools"]
@@ -223,7 +220,7 @@ def tiny_model(vocab):
     return Qwen3ForCausalLM(cfg)
 
 
-def test_completion_loss_matches_full_logits_loss_and_trains(tok, tmp_path):
+def test_completion_loss(tok, tmp_path):
     torch = pytest.importorskip("torch")
     pytest.importorskip("peft")
     from peft import LoraConfig, get_peft_model

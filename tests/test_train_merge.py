@@ -84,8 +84,6 @@ def test_merge_scale_multiplies_the_delta(tmp_path):
 
 
 def test_cli_scale_flag_in_any_position(tmp_path, monkeypatch):
-    import runpy
-
     seen = {}
     monkeypatch.setattr(train_merge, "merge", lambda *a, scale=1.0: seen.update(args=a, scale=scale) or 1)
     monkeypatch.setattr(train_merge, "to_gguf", lambda *a: seen.update(gguf=a) or "g")

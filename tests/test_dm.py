@@ -1,8 +1,7 @@
-import asyncio
 from types import SimpleNamespace
 
 import bot
-from conftest import FakeLLM, call, say
+from conftest import say
 from core import Incoming
 from test_core import build, run
 from tools import check_send, repeats
@@ -133,7 +132,7 @@ def test_check_send_only_looks_at_last_three_lines(memory):
     check_send(memory, 10, "i love the new hades update so much")
 
 
-def test_check_send_blocks_verbatim_repeat_of_recent_line(memory):
+def test_check_send_blocks_repeats(memory):
     memory.log_message(10, 99, "Cinder", "that is the funniest thing i heard today", message_id=1, is_bot=True)
     try:
         check_send(memory, 10, "yeah that is the funniest thing i heard today lol")
@@ -143,7 +142,7 @@ def test_check_send_blocks_verbatim_repeat_of_recent_line(memory):
         raise AssertionError
 
 
-def test_check_send_lets_short_and_overlapping_answers_through(memory):
+def test_check_send_short_overlap(memory):
     memory.log_message(10, 99, "Cinder", "i think the geometry dash levels are really hard", message_id=1, is_bot=True)
     check_send(memory, 10, "geometry dash is hard")
     check_send(memory, 10, "the levels are really hard and i think so")
@@ -162,7 +161,7 @@ def test_lenient_skips_history(memory):
     check_send(memory, 10, "this exact sentence again please", lenient=True)
 
 
-def test_voice_directed_reply_blocked_by_guard_still_gets_spoken(memory, surface):
+def test_voice_blocked_reply_still_spoken(memory, surface):
     memory.log_message(10, 99, "Cinder", "that is the funniest thing i heard today", message_id=5, is_bot=True)
     dup = "that is the funniest thing i heard today"
     core, _ = build(memory, surface, [say(dup), say(dup), say(dup), say(dup), say(dup), say(dup), say("it really was")])

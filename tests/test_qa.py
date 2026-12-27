@@ -2,14 +2,13 @@ import asyncio
 from types import SimpleNamespace
 
 from agent import Agent, RULES
-from conftest import Clock, FakeLLM, FakeSurface, FakeVoice, FakeScreen, call, say
+from conftest import Clock, FakeLLM, FakeVoice, FakeScreen, call, say
 from core import CLIP_ASK, JOIN_ASK, LEAVE_ASK, SHOT_ASK, Cinder, Incoming, asked
-from db import Memory
 from decide import Decider
 from gpu import GpuManager
 from profiles import Profile
 from test_profiles import BIG_PNG, FakeAccount
-from tools import RunContext, Tools, clean_text, has_slur, parrots
+from tools import Tools, clean_text, has_slur, parrots
 
 
 def run(coro):

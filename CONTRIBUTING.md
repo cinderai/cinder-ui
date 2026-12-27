@@ -5,7 +5,7 @@ Everything goes through pull requests. Nobody pushes to `dev`, `beta` or `main`,
 ## Branches
 
 - `dev`: newest, may break. Every feature PR goes here.
-- `beta`: testing. Gets `dev` by PR when it is worth trying.
+- `beta`: testing. Gets `dev` by PR when it's worth trying.
 - `main`: stable, the default branch. Gets `beta` by PR once it held up.
 
 cinder-ui has no release builds. The installer downloads the branch that matches the channel you pick (`main`, `beta` or `dev`) as a tarball.
@@ -16,28 +16,28 @@ cinder-ui has no release builds. The installer downloads the branch that matches
    - `feat/<short-name>` for new things
    - `fix/<short-name>` for bug fixes
    - `chore/<short-name>` for CI, deps, docs, cleanup
-2. Commit in small steps with short messages (`Fix image queue retry`, `Add voice test`).
+2. Small commits, short messages (`Fix image queue retry`, `Add voice test`).
 3. Run the tests locally:
    ```
    .venv/bin/python -I -m pytest -q
    node --test tests/*.test.js
    ```
-4. Push the branch and open a PR against `dev`. Fill in the template.
+4. Push it and open a PR against `dev`, with the template filled in.
 5. CI has to be green: `build-and-test` (build and tests), `format-and-scan` (secrets, LAN addresses,
    conflict markers in the diff) and `large-files` (nothing over 10 MB).
 6. Squash merge, delete the branch.
-7. Promoting is its own PR: `dev` -> `beta`, later `beta` -> `main`. Merge those with a merge commit, not a squash, so the branches keep sharing history.
+7. Promoting is its own PR: `dev` -> `beta`, later `beta` -> `main`. Use a merge commit for those, a squash breaks the shared history.
 
 ## Reviews
 
 - Every PR needs one approving review from a code owner (`.github/CODEOWNERS`).
-- Review for correctness first, then for private info, then style.
-- New pushes after an approval need a fresh look. Open conversations must be resolved before merging.
-- Keep PRs small enough to read in one go. Split big work into several PRs.
+- Check that it works first, then look for private info. Style comes last.
+- Pushed something after the approval? It needs another look. Resolve open conversations before merging.
+- Keep PRs small enough to read in one go.
 
 ## Private info rule
 
-This repo is a sanitized copy. It must never contain:
+This repo is a cleaned copy of the real one. Never put these in it:
 
 - secrets: tokens, API keys, passwords, private keys, `.env` / `cinder.env` files,
 - real Discord IDs, usernames or handles,
@@ -49,4 +49,4 @@ obviously fake, LAN addresses are `192.168.1.x` or `192.168.10.x`. Fake tokens i
 fake (`abcdefgh...`, `fake...`) so the scan skips them. Real values come from env files that are
 never committed.
 
-If a secret ever gets pushed, rotate it first, then clean it up. Removing it from git is not enough.
+If a secret gets pushed, rotate it first and clean up after. Deleting it from git doesn't help, someone may already have it.

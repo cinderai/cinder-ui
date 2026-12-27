@@ -2,7 +2,6 @@ import asyncio
 import base64
 import io
 import json
-import os
 
 from aiohttp.test_utils import TestClient, TestServer
 from PIL import Image

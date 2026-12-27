@@ -6,7 +6,6 @@ import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
-import os
 import re
 from typing import List, Optional
 

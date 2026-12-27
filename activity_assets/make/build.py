@@ -19,15 +19,11 @@ def background():
     b = np.array(img2, float)
     xs = np.linspace(0, 1, w)[None, :, None]
     arr = a * np.clip(1 - xs * 2, 0, 1) + b * np.clip(xs * 2 - 1, 0, 1)
-    mid = np.clip(1 - np.abs(xs - 0.5) * 2, 0, 1)
-    arr = arr + (a + b) * 0 + 0
     img = Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
     cm = radial(w, h, w / 2, h / 2, w * 0.42, h * 0.62, 0.7)
     arr = np.array(img, float) * (1 - 0.93 * cm)[:, :, None]
     arr += np.array((7, 9, 18), float) * (cm[:, :, None] * 0.9)
     img = Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
-    ears = cinder_scene_ready()
-    rng = np.random.default_rng(5)
     img = finish(img, 0.5, 2, 2)
     return img
 
@@ -84,12 +80,6 @@ def tile():
     img = place(img, CIN, 360, 30, 0.38)
     img, _ = title(img, "Cinder", (26, 215), 74, "ls", spacing=0.03)
     return finish(img, 0.55, 2, 5)
-
-
-def logo_mark():
-    s = 512
-    img = icon()
-    return img
 
 
 UI_BG = (22, 26, 38)

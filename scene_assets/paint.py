@@ -109,7 +109,6 @@ def rain(arr, w, h, region, n, seed, alpha=55):
 def cozy(w, h, tall):
     a = grad(w, h, [(0, (46, 28, 40)), (0.6, (58, 36, 46)), (1, (30, 18, 26))])
     wx0, wy0, wx1, wy1 = (w * 0.08, h * 0.08, w * 0.62, h * 0.5) if tall else (w * 0.07, h * 0.1, w * 0.4, h * 0.62)
-    win = (wx0, wy0, wx1, wy1)
     sky = grad(int(wx1 - wx0), int(wy1 - wy0), [(0, (12, 18, 52)), (1, (44, 54, 110))])
     img = Image.fromarray(sky.astype("uint8"), "RGB")
     a[int(wy0):int(wy0) + sky.shape[0], int(wx0):int(wx0) + sky.shape[1]] = np.asarray(img)

@@ -1,4 +1,4 @@
-import sys, glob, os
+import glob, os
 from PIL import Image
 d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 fs = sorted(glob.glob(d + "/*.png"))

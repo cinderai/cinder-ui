@@ -4,7 +4,7 @@ import os
 import re
 import time
 
-from db import KINDS, SUMMARY_MAX, tokens
+from db import KINDS, SUMMARY_MAX
 
 NOTES_CHARS = int(os.environ.get("MEMORY_NOTES_CHARS") or 1800)
 EVERY = float(os.environ.get("MEMORY_REFLECT_EVERY") or 20) * 60

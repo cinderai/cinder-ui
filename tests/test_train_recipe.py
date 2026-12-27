@@ -1,6 +1,5 @@
 import json
 import random
-import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -82,7 +81,7 @@ def test_clock_text_matches_the_bot():
     assert tr.clock_at(local) == s["clock"]
 
 
-def test_tool_rows_use_the_full_live_prompt_and_chat_rows_stay_short(built):
+def test_prompt_length_per_kind(built):
     items, hold, stats, _ = built
     rules = tr.compile_offer(OFFER)
     head = PERSONA.strip() + "\n\n" + RULES + "\n\nRight now it is "
@@ -221,7 +220,7 @@ def test_hyper_defaults_and_env(monkeypatch):
     assert tr.accum_for(480, 80) == 6 and tr.accum_for(2000, 80) == 8 and tr.accum_for(50, 80) == 1
 
 
-def test_best_keeper_keeps_the_lowest_loss_and_stops_after_patience():
+def test_best_keeper():
     k = tr.BestKeeper(2)
     snaps = iter(range(100))
     assert not k.push(0, {"loss": 1.0}, lambda: next(snaps))
@@ -326,7 +325,7 @@ def test_v2_end_to_end_with_a_tiny_model(tmp_path, monkeypatch, capsys):
     assert listing["recipe"] == 2 and len(listing["heldout"]) >= 8 and listing["train"]
 
 
-def test_heldout_eval_and_restore_bring_back_the_best_weights():
+def test_heldout_restores_best():
     torch = pytest.importorskip("torch")
     pytest.importorskip("peft")
     from peft import LoraConfig, get_peft_model

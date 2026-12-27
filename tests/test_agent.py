@@ -86,7 +86,7 @@ def test_she_does_not_repeat_herself(tools, surface, ctx):
     assert sum(1 for e in surface.events if e[0] == "send") == 1
 
 
-def test_broken_tool_call_text_runs_instead_of_being_posted(tools, surface, ctx):
+def test_broken_call_text_runs(tools, surface, ctx):
     ctx.offered = None
     raw = 'react\n</tool_call>\n{"name": "react", "arguments": {"message_id": 500, "emoji": "😭"}}\n</tool_call>'
     llm = FakeLLM([say(raw), say("lmao what")])
@@ -95,7 +95,7 @@ def test_broken_tool_call_text_runs_instead_of_being_posted(tools, surface, ctx)
     assert not any(e[0] == "send" and "tool_call" in e[2] for e in surface.events)
 
 
-def test_blocked_plain_reply_gets_the_reason_and_one_more_go(tools, surface, ctx):
+def test_blocked_reply_gets_one_more_go(tools, surface, ctx):
     tools.memory.log_message(10, 99, "Cinder", "lol no", message_id=1, is_bot=True)
     llm = FakeLLM([say("lol no"), say("ok fine, one more time then")])
     result = run(Agent(llm, tools, "persona").run(ctx, "mia: hi"))
