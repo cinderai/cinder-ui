@@ -159,6 +159,14 @@ def test_toml_mistakes_are_fixes(tmp_path, line, want):
     assert want in text
 
 
+def test_python_bot_takes_the_shared_keys(tmp_path):
+    (tmp_path / "cinder.toml").write_text('reply_cooldown = 90\ntool_rounds = 3\ncontext_messages = 40\nvram_budget_mb = 8000\npersona_file = "luna.md"\n')
+    c = config.load(tmp_path / "cinder.env", {})
+    assert (c.cooldown_seconds, c.max_rounds, c.context_messages, c.vram_budget_mb) == (90, 3, 40, 8000)
+    assert c.persona_path.endswith("/luna.md")
+    assert config.load("/nonexistent/cinder.env", {}) == config.Config()
+
+
 def test_named_toml_has_to_be_there(tmp_path):
     ok, text = look(tmp_path, FILLED + "CINDER_CONFIG=mine.toml\n")
     assert not ok

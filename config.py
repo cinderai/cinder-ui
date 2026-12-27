@@ -174,6 +174,10 @@ def to_hours(val, default=2.0):
     return hours if hours > 0 else default
 
 
+def to_number(val, default):
+    return float(val) if val and is_number(val) else default
+
+
 def load(env_path=None, environ=None):
     merged, _, _ = merge(read_env_file(env_path or ROOT / "cinder.env"), os.environ if environ is None else environ, env_path)
     return Config(
@@ -187,6 +191,11 @@ def load(env_path=None, environ=None):
         whisper_url=(merged.get("WHISPER_URL") or "http://127.0.0.1:7871").rstrip("/"),
         tts_url=(merged.get("TTS_URL") or "http://127.0.0.1:7872").rstrip("/"),
         ping_hours=to_hours(merged.get("PING_HOURS")),
+        cooldown_seconds=to_number(merged.get("REPLY_COOLDOWN"), 45.0),
+        max_rounds=int(to_number(merged.get("TOOL_ROUNDS"), 6)),
+        context_messages=int(to_number(merged.get("CONTEXT_MESSAGES"), 100)),
+        vram_budget_mb=int(to_number(merged.get("VRAM_BUDGET_MB"), 16000)),
+        persona_path=str(ROOT / (merged.get("PERSONA_FILE") or "persona.md")),
         screen_display=merged.get("SCREEN_DISPLAY") or merged.get("DESKTOP_DISPLAY") or ":2",
         screen_xauth=merged.get("SCREEN_XAUTH") or merged.get("DESKTOP_XAUTH", ""),
         desktop_display=merged.get("DESKTOP_DISPLAY") or ":2",
