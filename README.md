@@ -288,7 +288,7 @@ VOICE_DEBUG=1 turns on debug logs for the voice gateway, voice state and voice_r
 
 ## Talking on her own
 
-convo.py and initiative.py. Changes for the C# port are listed in CHANGES-initiative.md.
+convo.py and initiative.py.
 
 **Follow ups.** When she answers someone, a window opens in that channel (or voice channel): 150 s after her last line, 6 min max per chain (CONVO_SECS, CONVO_MAX_SECS). In that window the same person doesn't need her name. Someone else counts too if they post right after her, within 20 s or with a reply-ish start (you, yeah, lol, what, a question). If they @ someone else, reply to someone else's message, or name another person from the chat, it doesn't count. Anything in between asks the decider model one yes/no: is this a reply to Cinder. A follow up gets a soft note ("they're probably still talking to you, stay quiet if it wasn't for you"), never the forced retry, rescue or lag line that pings get. In voice only the same speaker counts and all the old anti chatter rules (short lines, 3 replies a minute, stale replies) still apply.
 

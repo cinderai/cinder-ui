@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/cinderai/cinder-ui/discussions
+    about: Ask questions or talk things through in Discussions
+  - name: Security problem
+    url: https://github.com/cinderai/cinder-ui/security/advisories/new
+    about: Report vulnerabilities privately, not as an issue

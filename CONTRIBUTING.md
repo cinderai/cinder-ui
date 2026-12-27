@@ -50,14 +50,3 @@ fake (`abcdefgh...`, `fake...`) so the scan skips them. Real values come from en
 never committed.
 
 If a secret ever gets pushed, rotate it first, then clean it up. Removing it from git is not enough.
-
-## Interim rules
-
-GitHub Free cannot enforce branch protection on private repos (see `docs/BRANCH-PROTECTION.md`),
-so for now these are kept by hand:
-
-- no direct pushes or force pushes to `dev`, `beta` or `main`,
-- merge only when CI is green,
-- the owner may approve and merge their own PRs until there is a second reviewer.
-
-Once the org is on GitHub Team, `scripts/protect-main.sh` turns these into enforced rules.
