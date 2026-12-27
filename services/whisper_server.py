@@ -19,7 +19,7 @@ def load_model():
     return WhisperModel(MODEL, device=device, compute_type=compute)
 
 
-HOTWORDS = os.environ.get("WHISPER_HOTWORDS", "Cinder")
+HOTWORDS = os.environ.get("WHISPER_HOTWORDS", ",".join(filter(None, [setting("BOT_NAME", "Cinder"), setting("BOT_ALIASES")])))
 VAD = {"threshold": 0.35, "min_speech_duration_ms": 120, "min_silence_duration_ms": 400, "speech_pad_ms": 300}
 JUNK = {"", "you", "thank you", "thanks", "thanks for watching", "thank you for watching", "thank you so much for watching",
         "bye", "okay", "so", "beep", "music", "bzzz", "subtitles by the amaraorg community", "please subscribe", "cinder", "hotwords cinder"}

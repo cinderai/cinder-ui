@@ -5,9 +5,69 @@
 # Test it with: ./cinder config check
 # Examples to copy are in docs/CUSTOMIZE.md
 
+[her]
+# Her name. Changes her prompt, what she answers to and how she writes about herself. The commands stay /cinder
+#bot_name = "Cinder"
+# More names she answers to, and words speech to text mistakes her name for, separated by commas
+#bot_aliases = []
+# What she calls you, the person who runs her
+#owner_name = "ned"
+# Time zone she lives in, like Europe/Berlin. Empty means America/Chicago
+#bot_timezone = ""
+# Language she writes in, like German. Empty leaves it to her
+#bot_language = ""
+# Text file with her personality. Empty uses persona.md in CINDER_ROOT
+#persona_file = ""
+# Something to add to her personality, like: You love trains and hate Mondays
+#prompt_extra = ""
+# Text file with example lines that set her tone, one "them: ..." line and one "you: ..." line per example. Empty uses the built-in ones, an empty file uses none
+#examples_file = ""
+# How much she writes: short, normal or long
+#reply_length = "normal"
+# Changing moods, running bits and small stories about her day. Turn it off for a steadier personality
+#moods = true
+# Lets her swear. Off tells her not to and blocks it on the way out
+#swearing = true
+# Fixed Discord status. Empty lets her pick her own
+#status_text = ""
+# Kind of status for STATUS_TEXT: custom, playing, listening or watching
+#status_kind = "custom"
+
+[where]
+# Turn on Developer Mode in Discord, then right click a channel or person and copy the id. Write lists like [100000000000000001, 100000000000000002]
+
+# Channel ids she may use, the others don't exist for her. Ids are separated by commas, threads and categories count too
+#channels_only = []
+# Channel ids that don't exist for her, she doesn't even read them
+#channels_off = []
+# Channel ids she reads and remembers but never writes in
+#channels_silent = []
+# Channel ids where she only answers pings, replies and her name
+#channels_mention = []
+# Channel ids where she only talks and reacts, without any other tool
+#channels_chat = []
+# What she does in all other channels: normal, chat, mention, silent or off
+#channels_default = "normal"
+# User ids she ignores completely
+#users_blocked = []
+# User ids that may use /cinder say, image, join, leave and pings, besides you
+#admin_ids = []
+# Who can chat with her in DMs: members for everyone who hit Verify, owner for only you, or off
+#dm_mode = "members"
+
 [talking]
+# Lets her talk without being asked: start chats, join in, hop into calls
+#talk_first = true
+# How much she does that: quiet, normal or chatty
+#talk_preset = "normal"
+# Chance she joins in when people talk about her and not to her, 0 to 1
+#talk_about_her = 0.08
 # Seconds she stays out of a chat nobody asked her into after her last message there. Pings and replies always get through
 #reply_cooldown = 45
+# Most replies one person gets per hour, you have no limit. 0 turns it off
+#user_replies_per_hour = 0
+# Longest message she sends, in characters. 0 has no limit
+#reply_max_chars = 0
 
 [tools]
 # Things she can never do, as tool names or groups separated by commas. Groups: web, pictures, voice, memory, shell, desktop, games, messaging, profile, avatar, watch, moods, helper, reactions, context
@@ -16,6 +76,36 @@
 #tools_only = []
 # Lets her keep notes about people and use them. /cinder forget works either way
 #cinder_memory = true
+
+[filter]
+# The filter against slurs and worse is on without this. These two only make it stricter
+
+# Words or phrases she never says, separated by commas
+#filter_words = []
+# Filter presets that are always on, no matter what the dashboard says. For example invites_links
+#filter_enable = []
+
+[memory]
+# Days she keeps the chat log, older messages get deleted for good. 0 keeps everything
+#chat_keep_days = 0
+# Notes she keeps per person
+#memory_per_person = 60
+
+[voice]
+# Who can get her into a voice call: anyone, owner or off. With owner she doesn't join by herself either
+#voice_join = "anyone"
+# Voice channel ids she may join, separated by commas. Empty means all of them
+#voice_channels = []
+# Chance she keeps talking when someone talks over her, 0 to 1
+#voice_stubborn = 0.65
+# Most spoken replies per minute
+#voice_max_replies = 7
+# Milliseconds of silence that end someone's turn
+#voice_silence_ms = 550
+
+[log]
+# File that gets a copy of her log, with the time in front of every line
+#log_file = ""
 
 [model]
 # These are for the chat model. Which model she uses is LOCAL_MODEL in cinder.env
