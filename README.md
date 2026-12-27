@@ -84,7 +84,7 @@ Discord  <->  bot.py / core.py (gating, context)  ->  decide.py (should she talk
     cp cinder.env.example cinder.env
     ./run.sh
 
-Fill in DISCORD_TOKEN, DEEPSEEK_API_KEY and ALLOWED_GUILD_ID (OWNER_ID is optional, it falls back to whoever owns the app). For the service, copy the folder to the install path and drop cinder.service in /etc/systemd/system. GPU services: `services/install.sh`. Training: `install_train.sh` (needs `requirements-train.txt` in its own venv). See `cinder/docs/DEPLOY-NOTES.md` for how a full deployment looks.
+Fill in the first block of cinder.env before you run it (OWNER_ID is optional, it falls back to whoever owns the app). For the service, copy the folder to the install path and drop cinder.service in /etc/systemd/system. GPU services: `services/install.sh`. Training: `install_train.sh` (needs `requirements-train.txt` in its own venv). See `cinder/docs/DEPLOY-NOTES.md` for how a full deployment looks.
 
 Tests: `.venv/bin/python -I -m pytest`, and the UI unit tests with `node --test tests/*.test.js`.
 
@@ -92,7 +92,15 @@ Export training data: `.venv/bin/python -I train_export.py out.jsonl`. Only peop
 
 ## Configuration
 
-Everything comes from environment variables, read from `cinder.env`. `cinder.env.example` lists every variable the Python code reads (plus the few the C# bot reads from the same file); empty means the built-in default. Never commit `cinder.env` or `data/`.
+Everything is set in one file, `cinder.env`. The bot in `cinder` and everything here can share it, and both repos ship the same `cinder.env.example`, which explains each setting in one line. The walkthrough with example setups is [docs/CONFIG.md in cinder](https://github.com/cinderai/cinder/blob/main/docs/CONFIG.md).
+
+    python config.py --check
+
+lists every problem at once and shows which features are on and why, without printing any keys. It stops with exit code 78 when something has to be fixed. On a machine that only runs the services or training, add `--services` to skip the Discord part, and `--env path` to check another file.
+
+`WHISPER_DEVICE` picks where speech to text runs: `cuda`, `cpu` or `auto` (the default, it takes the GPU when there is one).
+
+Never commit `cinder.env` or `data/`.
 
 Example values use placeholders: `example.com` / `example.net` hosts, `198.51.100.x` and `192.168.10.x` addresses, `ned` as the owner's name and login, `cinder-host` as the machine she runs on.
 
@@ -153,7 +161,7 @@ For each reply she gets, in order: the channel summary, notes about who she's an
 
 Reflection (memory.py) runs in the background at most every 20 minutes, and only after 15 new messages. It also waits until nobody pinged her or talked in voice for 2 minutes, she isn't answering anything, the GPU isn't loading and training isn't running. Her LLM reads each busy channel and returns JSON ops (add, update, delete) plus a short merged summary. It can only touch the notes it was shown, deletes at most 3 per channel, and gets cut off the moment someone talks. Bad JSON gets logged and dropped. Summaries are capped at 600 chars, quotes are stripped and they go through the same guards.
 
-Env: MEMORY_REFLECT=0 turns reflection off. MEMORY_REFLECT_EVERY (minutes, 20), MEMORY_REFLECT_MIN (messages, 15), MEMORY_REFLECT_TIMEOUT (seconds, 120), MEMORY_PER_PERSON (60), MEMORY_NOTES_CHARS (1800). They're read from the environment like LLM_TIMEOUT, so for the service put them in cinder.env (EnvironmentFile), with run.sh export them first.
+Env: MEMORY_REFLECT=0 turns reflection off. MEMORY_REFLECT_EVERY (minutes, 20), MEMORY_REFLECT_MIN (messages, 15), MEMORY_REFLECT_TIMEOUT (seconds, 120), MEMORY_PER_PERSON (60), MEMORY_NOTES_CHARS (1800). They're read from the environment like LLM_TIMEOUT, and cinder.env is loaded at start, so putting them there is enough.
 
 ## Web
 

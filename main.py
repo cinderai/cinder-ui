@@ -4,6 +4,10 @@ import signal
 
 import discord
 
+import config as settings
+
+settings.apply()
+
 from agent import Agent, read_persona
 from bot import CinderClient
 from config import load
@@ -33,9 +37,11 @@ def stop(client, sig):
 
 
 async def run():
+    ok, report = settings.check()
+    if not ok:
+        print(report, flush=True)
+        raise SystemExit(settings.EXIT_CODE)
     config = load()
-    if not config.discord_token or not config.allowed_guild_id:
-        raise SystemExit("put DISCORD_TOKEN and ALLOWED_GUILD_ID in cinder.env")
     if config.web_key:
         capture((config.discord_token, config.deepseek_api_key, config.web_key))
     memory = Memory(config.db_path)
@@ -57,7 +63,7 @@ async def run():
     keys = (config.discord_token, config.deepseek_api_key, config.web_key)
     shell = Shell(memory, secrets=keys)
     desktop = Desktop(memory, Runner(config.desktop_display, config.desktop_xauth), config.desktop_apps, secrets=keys, launch=shell.open_app)
-    tools = Tools(None, memory, image=image, deepseek=deepseek, voice=voice, gpu=gpu, screen=X11Grabber(config.screen_display, config.screen_xauth), web=WebTools(memory, fetcher), profile=Profile(memory, fetcher), desktop=desktop, shell=shell, messaging=Messaging(memory, config.allowed_guild_id))
+    tools = Tools(None, memory, image=image, deepseek=deepseek, voice=voice, gpu=gpu, screen=X11Grabber(config.screen_display, config.screen_xauth) if config.desktop_on else None, web=WebTools(memory, fetcher), profile=Profile(memory, fetcher), desktop=desktop if config.desktop_on else None, shell=shell, messaging=Messaging(memory, config.allowed_guild_id))
     watch.watcher.attach(memory, vision=vision, gpu=gpu)
     watch.watcher.tools = tools
     tools.handlers.update(watch.watcher.handlers())

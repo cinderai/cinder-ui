@@ -12,6 +12,7 @@ EnvironmentFile=/srv/cinder/app/cinder.env
 ExecStart=/srv/cinder/venv-bot/bin/python main.py
 Restart=on-failure
 RestartSec=10
+RestartPreventExitStatus=78
 
 [Install]
 WantedBy=multi-user.target
