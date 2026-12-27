@@ -287,7 +287,7 @@ class VoiceManager:
         self.stubborn = stubborn
         self.rng = rng
         self.clock = clock
-        self.segmenter = segmenter or Segmenter(silence_ms=int(os.environ.get("VOICE_SILENCE_MS", "550")))
+        self.segmenter = segmenter or Segmenter(silence_ms=int(float(os.environ.get("VOICE_SILENCE_MS") or 550)))
         self.tick = tick
         self.channel_id = None
         self.link = None

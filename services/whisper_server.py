@@ -6,14 +6,17 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import PlainTextResponse
 
 from lazy_model import LazyModel
+from settings import number, setting, whisper_device
 
-MODEL = os.environ.get("WHISPER_MODEL", "small")
-IDLE = float(os.environ.get("WHISPER_IDLE_SECONDS", "120"))
+MODEL = setting("WHISPER_MODEL", "small")
+IDLE = number("WHISPER_IDLE_SECONDS", 120)
 
 
 def load_model():
     from faster_whisper import WhisperModel
-    return WhisperModel(MODEL, device="cuda", compute_type="int8_float16")
+    device, compute = whisper_device()
+    print("whisper: %s on %s (%s)" % (MODEL, device, compute), flush=True)
+    return WhisperModel(MODEL, device=device, compute_type=compute)
 
 
 HOTWORDS = os.environ.get("WHISPER_HOTWORDS", "Cinder")

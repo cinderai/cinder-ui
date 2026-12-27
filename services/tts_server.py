@@ -10,11 +10,13 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import Response
 
-PIPER_DIR = Path(os.environ.get("PIPER_DIR", "/srv/cinder/piper"))
-VOICE = os.environ.get("TTS_VOICE", "en_GB-jenny_dioco-medium")
-PITCH = float(os.environ.get("TTS_PITCH", "1.1"))
-TEMPO = float(os.environ.get("TTS_TEMPO", "1.04"))
-LENGTH = float(os.environ.get("TTS_LENGTH_SCALE", "0.92"))
+from settings import number, setting
+
+PIPER_DIR = Path(setting("PIPER_DIR", "/srv/cinder/piper"))
+VOICE = setting("TTS_VOICE", "en_GB-jenny_dioco-medium")
+PITCH = number("TTS_PITCH", 1.1)
+TEMPO = number("TTS_TEMPO", 1.04)
+LENGTH = number("TTS_LENGTH_SCALE", 0.92)
 MAX_CHARS = 600
 
 voices = {}

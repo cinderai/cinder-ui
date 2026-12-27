@@ -16,10 +16,11 @@ from pydantic import BaseModel
 
 from lazy_model import LazyModel
 import lora
+from settings import number, setting
 
-CHECKPOINT = os.environ.get("IMAGE_CHECKPOINT", "")
-IDLE = float(os.environ.get("IMAGE_IDLE_SECONDS", "180"))
-OFFLOAD = os.environ.get("IMAGE_OFFLOAD", "1").strip().lower()
+CHECKPOINT = setting("IMAGE_CHECKPOINT")
+IDLE = number("IMAGE_IDLE_SECONDS", 180)
+OFFLOAD = setting("IMAGE_OFFLOAD", "1").lower()
 BASE = "stabilityai/stable-diffusion-xl-base-1.0"
 ADAPTER_REPO = "h94/IP-Adapter"
 ADAPTER_DIR = "sdxl_models"
@@ -30,8 +31,8 @@ MAX_REF_BYTES = 4 * 1024 * 1024
 REF_SIDE = 512
 REF_KINDS = {"PNG", "JPEG", "WEBP"}
 MAX_PIXELS = 1024 * 1216
-REF_FREE_MB = int(os.environ.get("IMAGE_REF_FREE_MB", "2500"))
-TIMES = os.environ.get("IMAGE_LOAD_TIMES", "/srv/cinder/image_load_times.json")
+REF_FREE_MB = int(number("IMAGE_REF_FREE_MB", 2500))
+TIMES = setting("IMAGE_LOAD_TIMES", "/srv/cinder/image_load_times.json")
 
 
 class Progress:
@@ -111,7 +112,7 @@ class Progress:
 prog = Progress()
 
 def read_look():
-    path = Path(os.environ.get("LOOK_FILE", Path(__file__).resolve().parent.parent / "look.txt"))
+    path = Path(setting("LOOK_FILE") or Path(__file__).resolve().parent.parent / "look.txt")
     if path.exists():
         return path.read_text().strip()
     return "1girl, cat girl, ash gray hair, black cat ears, black cat tail"

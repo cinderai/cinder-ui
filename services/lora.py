@@ -6,12 +6,12 @@ TRIGGER = "cinderlook"
 
 
 def path():
-    return Path(os.environ.get("LOOK_LORA", "/srv/cinder/loras/cinder_look.safetensors"))
+    return Path(os.environ.get("LOOK_LORA") or "/srv/cinder/loras/cinder_look.safetensors")
 
 
 def scale(tier="sfw"):
     try:
-        return float(os.environ.get("LOOK_LORA_SCALE", 0.8))
+        return float(os.environ.get("LOOK_LORA_SCALE") or 0.8)
     except ValueError:
         return 0.8
 
