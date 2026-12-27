@@ -49,7 +49,7 @@ Cinder is one bot in three repos, and a fourth one that installs them.
 Running them together, on one machine:
 
 1. Put the repos side by side: `cinderai/cinder`, `cinderai/cinder-ui`, `cinderai/cinder-browser`. The C# repo looks for `../cinder-ui` (or set `CINDER_UI` and `CINDER_ROOT`).
-2. Start Ollama, then the GPU services from `cinder-ui/services` (`services/install.sh` sets them up as systemd units).
+2. Start Ollama, then the GPU services from `cinder-ui/services` (`services/install.sh` sets up the picture and speech ones as systemd units, `cinder-tts.service` is the voice).
 3. Build and start the bot from `cinder` (`scripts/build.sh`, then run `publish/cinder` with a filled-in `cinder.env`). It serves the dashboard and opens the bridge.
 4. Load `cinder-browser` as an unpacked extension in Brave on her desktop and point it at `ws://127.0.0.1:8000`.
 
@@ -72,7 +72,7 @@ All four repos have the same three branches, so a dev bot goes with dev cinder-u
 ```
 Discord  <->  bot.py / core.py (gating, context)  ->  decide.py (should she talk?)  ->  agent.py (tool loop)
                          |                                                                |
-                      db.py / memory.py (SQLite, FTS, notes, reflection)        tools.py (~40 tools: chat, images,
+                      db.py / memory.py (SQLite, FTS, notes, reflection)        tools.py (46 tools: chat, images,
                          |                                                       web, desktop, shell, voice, profile)
                       web*.py (dashboard API)  <-  ui/                                    |
                                                                        Ollama, DeepSeek, services/ (image, whisper, tts)
@@ -108,12 +108,14 @@ The example values are fake: `example.com` / `example.net` hosts, `198.51.100.x`
 
 ## License
 
-Private, all rights reserved for now.
+GPL-3.0, see [LICENSE](LICENSE). Use it, change it, share it, just keep it open under the same license.
+
+Her art in here is AI-generated and covered by that too. The one file that isn't mine is Discord's SDK in `ui/vendor`, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Models and voices have their own licenses, listed in [LICENSES.md in cinder](https://github.com/cinderai/cinder/blob/main/docs/LICENSES.md). Her default voice is Jenny (Dioco).
 
 ## Layout
 
 - agent.py: the tool loop (limited rounds, errors go back to the model)
-- tools.py: the 37 tools and their schemas
+- tools.py: the 46 tools and their schemas (the C# bot has more, about 80)
 - shell.py: run_command, her terminal (see Her terminal below)
 - desktop.py: her own computer (see Her computer below)
 - webtools.py: web search, reading pages, web pictures
@@ -127,9 +129,9 @@ Private, all rights reserved for now.
 - refs.py: her reference pictures in data/refs (png/jpeg/webp, 4 MB each, max 20 files) and data/refs/settings.json ({"enabled": true, "scale": 0.6}). load_refs gives the newest 4 as base64 strings, self portraits send them to the image server
 - voice.py: join/leave, speaking and listening (see Voice below)
 
-## Service interfaces (not built yet)
+## Service interfaces
 
-All plain HTTP, and they share three routes:
+This is what the servers in `services/` answer to. All plain HTTP, and they share three routes:
 
 - GET /health gives 200 when it's up
 - POST /load puts the model on the GPU
@@ -231,23 +233,23 @@ Every PING_HOURS (default 2) Cinder posts one message in #start-here mentioning 
 
 ## Model servers (services/)
 
-Whisper and image servers for the cinder-host VM, plain FastAPI. Both load the model on the first request and drop it after sitting idle (WHISPER_IDLE_SECONDS 120, IMAGE_IDLE_SECONDS 180) so the VRAM goes back to Ollama.
+Whisper, image and TTS servers for the machine with the GPU, plain FastAPI. Whisper and image load the model on the first request and drop it after sitting idle (WHISPER_IDLE_SECONDS 120, IMAGE_IDLE_SECONDS 180) so the VRAM goes back to Ollama.
 
 - whisper_server.py: faster-whisper, WHISPER_MODEL (default small), int8_float16 on the GPU. POST /transcribe with a 16 kHz mono wav, gives text.
 - image_server.py: SDXL anime checkpoint from IMAGE_CHECKPOINT (a .safetensors path). POST /generate with prompt, negative, width, height, steps, seed gives a PNG. Default 832x1216, anything over about 1.2 MP gets scaled down. Cinder's look (gray hair, black cat ears, black cat tail) gets added server side. Sexual stuff with minors or real people gets a 400, with or without refs.
-- IMAGE_OFFLOAD: 1 (default) keeps the unet and vae on the GPU and the text encoders in RAM, they only visit the GPU for the prompt, so a drawing fits next to the loaded llm. full uses diffusers model cpu offload (needs ~7 GB free RAM, cinder-host doesn't have it), 0 puts everything on the GPU like before.
+- IMAGE_OFFLOAD: 1 (default) keeps the unet and vae on the GPU and the text encoders in RAM, they only visit the GPU for the prompt, so a drawing fits next to the loaded llm. full uses diffusers model cpu offload (needs ~7 GB free RAM), 0 puts everything on the GPU like before.
 - Reference pictures use IP-Adapter plus (h94/IP-Adapter sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors with the ViT-H encoder in models/image_encoder), loaded only for requests with refs and dropped again for ones without. It never downloads in a request, fetch it once into HF_HOME: `HF_HOME=/srv/cinder/hf /srv/cinder/venv-services/bin/python -c 'from huggingface_hub import hf_hub_download as d; [d("h94/IP-Adapter", f) for f in ("sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors", "models/image_encoder/config.json", "models/image_encoder/model.safetensors")]'`. Without it a request with refs gets a 503.
+- tts_server.py: Piper on the CPU plus the ffmpeg pitch chain. POST /speak, see Service interfaces above.
 
-
-Install with services/install.sh (not run yet, needs the checkpoint and some disk). Needs requirements-services.txt, units are cinder-whisper.service and cinder-image.service.
+`services/install.sh` makes a venv in /srv/cinder, installs requirements-services.txt and starts cinder-whisper.service and cinder-image.service. You need the checkpoint and some disk space first. It doesn't do cinder-tts.service: that one still has /opt/cinder paths in it, so change them to yours and copy it over by hand. cinder-installer sets up all three for you.
 
 ## Weekly learning
 
-Only opted-in chat gets used. Needs a GPU box with the heavy stuff installed first: `./install_train.sh` (not run yet, installs requirements-train.txt and the timer). Set TRAIN_BASE_PATH to the HF folder of the base model (same one as LOCAL_MODEL in Ollama) and TRAIN_MIN_MESSAGES (default 300).
+Only opted-in chat gets used. Needs a GPU box with the heavy stuff installed first: `./install_train.sh` (installs requirements-train.txt and the timer). Set TRAIN_BASE_PATH to the HF folder of the base model (same one as LOCAL_MODEL in Ollama) and TRAIN_MIN_MESSAGES (default 300).
 
 - train_clean.py: drops links, short junk and anything from bots or people who didn't opt in, turns mentions and ids into @someone and names into user1, user2...
-- train_lora.py: QLoRA, 4-bit base, rank 16, 2 epochs, adapter goes in data/adapters/<date-time>/
-- train_gate.py run: checks enough new messages and an idle GPU (nvidia-smi), trains, makes the Ollama model cinder-<date-time> from a Modelfile (FROM base, ADAPTER folder), then runs 8 fixed prompts on old and new model. If refusals, repetition or empty replies got worse it deletes the new model and the adapter. If it passes it's written to data/adapters/active_model.txt, put that name in LOCAL_MODEL and restart. The result of the check goes in state.json as last_eval. `--force` skips the message and GPU checks and nothing else. Only one run or rollback at a time (flock on data/adapters/train.lock), a second one exits 4. Exit codes: 0 promoted or skipped, 2 nothing to train on, 3 rejected, 130 cancelled (SIGTERM removes the half-made adapter).
+- train_lora.py: QLoRA, 4-bit base, rank 8, usually 1 epoch, adapter goes in data/adapters/<date-time>/
+- train_gate.py run: the old Python gate. The C# bot has its own (`cinder train_gate`), which merges the adapter and tests tool calls too, see [docs/training.md](docs/training.md). This one checks enough new messages and an idle GPU (nvidia-smi), trains, makes the Ollama model cinder-<date-time> from a Modelfile (FROM base, ADAPTER folder), then runs 8 fixed prompts on old and new model. If refusals, repetition or empty replies got worse it deletes the new model and the adapter. If it passes it's written to data/adapters/active_model.txt, put that name in LOCAL_MODEL and restart. The result of the check goes in state.json as last_eval. `--force` skips the message and GPU checks and nothing else. Only one run or rollback at a time (flock on data/adapters/train.lock), a second one exits 4. Exit codes: 0 promoted or skipped, 2 nothing to train on, 3 rejected, 130 cancelled (SIGTERM removes the half-made adapter).
 - `.venv/bin/python -E -s train_gate.py rollback` removes the newest model and goes back to the one before. `status` shows what's active. Not `-I`: that drops the script's folder from the import path and it can't find config.py.
 - cinder-train.timer runs it every Sunday 4am.
 
@@ -263,15 +265,15 @@ Before it starts:
 
 While it runs the page polls every 3 s and shows the last 300 lines of its output (also in data/adapters/last-run.log, keys blanked). Cancel sends SIGTERM to the whole process group, waits 20 s, then SIGKILL. When it ends (finished, rejected, failed or cancelled) the hold goes away, the LLM gets loaded again and a row lands in the audit log.
 
-Get the base model first, not run yet: `scripts/get_base_model.sh [hf repo]` downloads into /srv/cinder/models with huggingface-cli (finished files are skipped, so running it again resumes) and prints the TRAIN_BASE_PATH line to put in cinder.env.
+Get the base model first: `scripts/get_base_model.sh [hf repo]` downloads into /srv/cinder/models with huggingface-cli (finished files are skipped, so running it again resumes) and prints the TRAIN_BASE_PATH line to put in cinder.env.
 
 What's bad about it:
 
 - the card is 16 GB and shared with everything. A 4-bit 8B QLoRA wants about 9 GB on its own, so the LLM, image and whisper models have to be off it
-- on this GPU that's hours, not minutes. I haven't timed a real run yet. Two epochs over a few thousand examples is a long afternoon
+- it takes a while. The recipe aims for about 55 minutes of training on a 16 GB RTX 5000, then about 30 more for the merge and the conversion
 - the whole time Cinder has no brain. She doesn't answer in chat or voice (the ping fallback "brain lagging" still works), pictures fail, voice can't transcribe
 - the adapter only works on the exact weights it was trained on. If LOCAL_MODEL is an abliterated model, TRAIN_BASE_PATH has to be the HF folder of that same abliterated model, not the original. Training on the original and stacking the adapter on an abliterated model makes garbage
-- the Ollama step is the shaky one. Ollama's docs only list Llama, Mistral and Gemma for safetensors ADAPTER lines, so with a Qwen3 base `ollama create` may refuse the adapter after the training already ran. If it does, the adapter has to go through llama.cpp's convert_lora_to_gguf.py first. Not built, not tested
+- the Python gate's Ollama step doesn't work on a current Ollama. It writes an ADAPTER line, and 0.40.21 answers `LoRA adapters are no longer supported`. The C# gate gets around that by merging the adapter into the base and converting it with llama.cpp (`train_merge.py`), so use that one
 - a promoted model isn't used until LOCAL_MODEL says so and she restarts. The tab shows when they differ
 
 Env: TRAIN_BASE_PATH, TRAIN_MIN_MESSAGES (300), TRAIN_PYTHON (the bot's python, set it if the training libraries live in another venv), TRAIN_DISK_PATH (/srv/cinder), TRAIN_MIN_DISK_GB (10), TRAIN_MIN_VRAM_MB (9000).
@@ -282,7 +284,7 @@ Env: TRAIN_BASE_PATH, TRAIN_MIN_MESSAGES (300), TRAIN_PYTHON (the bot's python, 
 
 If someone talks over her for BARGE_MS of real speech (default 900, the first 400 ms of each line don't count and short noises reset) she shuts up, unless a coin flip says she's stubborn (VoiceManager stubborn, default 0.25). Saying her name or stop/wait/shut up beats the coin. Text gets cleaned before TTS (no emojis, markdown, urls become "link", mentions become names) and she leaves voice when the bot shuts down.
 
-Needs discord.py 2.6+ with davey 0.1.x (0.2 changed the transition API and discord.py 2.7 never gets ready with it) for Discord's DAVE encryption, ffmpeg, and opus. `install.sh` does the installing, I haven't run it. The one part I'm unsure about is discord-ext-voice-recv's sink API, it's all in discord_connector in voice.py.
+Needs discord.py 2.6+ with davey 0.1.x (0.2 changed the transition API and discord.py 2.7 never gets ready with it) for Discord's DAVE encryption, ffmpeg, and opus. `install.sh` does the installing. The part that talks to discord-ext-voice-recv is all in discord_connector in voice.py.
 
 VOICE_DEBUG=1 turns on debug logs for the voice gateway, voice state and voice_recv, with anything holding secret_key or token dropped.
 

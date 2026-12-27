@@ -6,7 +6,7 @@ People in her voice channel press the Activities button, pick Cinder, and get th
 - Screen: a live view of her own desktop (`:2`), H.264 video over a WebSocket (30 fps, 16:9 up to 1280x720), with still JPEGs about once a second as the fallback. It's off until the owner allows it and she turns it on. Blanked whenever something private or sexual is open.
 - Chat: what she's doing right now (from her life sim or her desktop), her mood, whether she's in voice, and the last few things she said out loud.
 
-The frontend lives here in `ui/` (`activity.html`, `activity.css`, `activity.js`, `vendor/discord-sdk.js`). The backend is in the C# bot: `cinder-cs/src/Cinder.Web/Activity.cs` (logic), `ActivityRoutes.cs` (routes), `ActivityDev.cs` (dev stage), tests in `cinder-cs/tests/Cinder.Tests/ActivityTests.cs`. The Python bot doesn't serve it.
+The frontend lives here in `ui/` (`activity.html`, `activity.css`, `activity.js`, `vendor/discord-sdk.js`). The backend is in the C# bot: `cinder/src/Cinder.Web/Activity.cs` (logic), `ActivityRoutes.cs` (routes), `ActivityDev.cs` (dev stage), tests in `cinder/tests/Cinder.Tests/ActivityTests.cs`. The Python bot doesn't serve it.
 
 ## What the owner has to do in the Discord developer portal
 
@@ -103,7 +103,7 @@ Headers on everything under `/activity`: CSP `default-src 'none'; script-src 'se
 ## Dev mode and selftest
 
 - `ACTIVITY_DEV=1` lets the server take fake `mock:<id>:<name>` codes. Never set it on the bot host.
-- Plain browser test: `CINDER_UI=../cinder/ui AVATAR_DIR=../cinder/tests/fixtures/avatar ./cinder activity-dev 8098`, then open `http://127.0.0.1:8098/activity/?mock=1` (fake SDK, fake desktop, fake speech every 6 s). `&user=666` logs in as a non member.
+- Plain browser test: `CINDER_UI=../cinder-ui/ui AVATAR_DIR=../cinder-ui/tests/fixtures/avatar publish/cinder activity-dev 8098` in the `cinder` repo, then open `http://127.0.0.1:8098/activity/?mock=1` (fake SDK, fake desktop, fake speech every 6 s). `&user=666` logs in as a non member.
 - `/activity/selftest?mock=1` (or launched from Discord as `/activity/selftest` via a second URL mapping) logs in and checks: token, status, forged token refused, frame without a token refused, frame endpoint, face art, event stream hello, CSP blocks eval, framed or not.
 - Rebuild the SDK bundle: `scripts/build_discord_sdk.sh` (pins `@discord/embedded-app-sdk@2.5.0`, bundles with esbuild into `ui/vendor/discord-sdk.js`).
 
