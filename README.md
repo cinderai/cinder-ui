@@ -94,7 +94,7 @@ Export training data: `.venv/bin/python -I train_export.py out.jsonl`. Only peop
 
 Tokens, keys and addresses are in `cinder.env`. How she behaves is in `cinder.toml`, which is optional. The bot in `cinder` and everything here can share both, and both repos ship the same `cinder.env.example` and `cinder.toml.example`, which explain each setting in one line. The walkthrough and a table of every setting are in [docs/CONFIG.md in cinder](https://github.com/cinderai/cinder/blob/main/docs/CONFIG.md), and [docs/CUSTOMIZE.md](https://github.com/cinderai/cinder/blob/main/docs/CUSTOMIZE.md) has examples to copy.
 
-The services and training here use what they need from those files. The old Python bot checks all of them but only follows the older ones. Her name, channels and tool limits only work in the C# bot.
+The services and training here use what they need from those files. The old Python bot only follows the older settings. Her name, channels and tool limits only work in the C# bot, and `cinder config check` is the full check for them.
 
     python config.py --check
 
