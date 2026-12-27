@@ -1,4 +1,25 @@
 import os
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+
+
+def add_toml(environ):
+    try:
+        import config
+        env, wrong, _ = config.merge({}, environ)
+        env, _ = config.tidy(env)
+    except (ImportError, AttributeError):
+        return
+    for line in wrong:
+        print(line, flush=True)
+    for name in env:
+        if not environ.get(name, "").strip():
+            environ[name] = env[name]
+
+
+add_toml(os.environ)
 
 
 def setting(name, default=""):

@@ -1,9 +1,11 @@
 import difflib
+import json
 import math
 import os
 import re
 import shutil
 import sys
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -28,6 +30,101 @@ def read_env_file(path):
         key, _, val = line.partition("=")
         values[key.strip()] = val.strip().strip('"').strip("'")
     return values
+
+
+def rules():
+    path = ROOT / "settings.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def env_only(name):
+    return secret(name) or name in ("CINDER_ROOT", "CINDER_CONFIG")
+
+
+def flat(table):
+    for key, value in table.items():
+        if isinstance(value, dict):
+            yield from flat(value)
+        else:
+            yield key, value
+
+
+def one(value):
+    if isinstance(value, bool):
+        return "on" if value else "off"
+    return str(value) if isinstance(value, (str, int, float)) else None
+
+
+def read_toml(path):
+    values, wrong = {}, []
+    try:
+        table = tomllib.loads(Path(path).read_text())
+    except (tomllib.TOMLDecodeError, UnicodeDecodeError) as err:
+        return values, ["isn't written right: %s. Words need quotes, like bot_name = \"Luna\"" % err]
+    except OSError as err:
+        return values, ["can't be read: %s" % err]
+    for key, value in flat(table):
+        parts = [one(v) for v in value] if isinstance(value, list) else [one(value)]
+        if None in parts:
+            wrong.append(key + " should be text, a number, true or false, or a list of those")
+        elif key.upper() in values:
+            wrong.append(key + " is in there twice")
+        else:
+            values[key.upper()] = ",".join(parts)
+    return values, wrong
+
+
+def find_toml(env, env_path=None):
+    here = Path(env_path or ROOT / "cinder.env").resolve().parent
+    if env.get("CINDER_CONFIG"):
+        return here / env["CINDER_CONFIG"]
+    beside = here / "cinder.toml"
+    if not beside.exists() and env.get("CINDER_ROOT"):
+        return Path(env["CINDER_ROOT"]) / "cinder.toml"
+    return beside
+
+
+def merge(in_file, environ, env_path=None):
+    env = {**in_file, **environ}
+    path = find_toml(env, env_path)
+    if not path.exists():
+        return env, ["CINDER_CONFIG points at %s, but that file isn't there" % path] if env.get("CINDER_CONFIG") else [], []
+    values, wrong = read_toml(path)
+    wrong = ["%s: %s" % (path, w) for w in wrong]
+    notes, known = [], defaults()
+    for name, value in values.items():
+        above = env.get(name)
+        if env_only(name):
+            wrong.append("%s belongs in cinder.env, take it out of %s" % (name, path))
+        elif name not in known:
+            near = difflib.get_close_matches(name, known, 1, 0.85)
+            wrong.append("%s in %s isn't a setting%s" % (name.lower(), path, ", did you mean %s?" % near[0].lower() if near else ""))
+        elif above is not None and (above.strip() or name in EMPTY_COUNTS):
+            if above.strip() != value.strip():
+                where = "environment" if name in environ else "cinder.env"
+                notes.append("%s is set in %s and in the %s, the %s wins" % (name, path, where, where))
+        else:
+            env[name] = value
+    return env, wrong, notes
+
+
+def broken(kind, value):
+    if kind == "switch":
+        return None if value.lower() in SWITCH else "should be on or off"
+    if "|" in kind:
+        return None if value.lower() in kind.split("|") else "should be one of " + ", ".join(kind.split("|"))
+    if ".." in kind:
+        whole = kind.startswith("int ")
+        low, high = kind.removeprefix("int ").split("..")
+        if not is_number(value) or whole and float(value) % 1:
+            return "should be a whole number" if whole else "should be a number"
+        return None if float(low) <= float(value) <= float(high) else "should be between %s and %s" % (low, high)
+    if kind == "ids":
+        bad = [x.strip() for x in value.split(",") if x.strip() and not re.fullmatch(r"[0-9]+", x.strip())]
+        return "should be ids separated by commas, %s isn't one" % bad[0] if bad else None
+    if kind == "duration":
+        return None if re.fullmatch(r"-1|([0-9]+[smh])+", value) else "should be a time like 30m or 2h, or -1"
+    return None
 
 
 def to_int(val, default=0):
@@ -78,8 +175,7 @@ def to_hours(val, default=2.0):
 
 
 def load(env_path=None, environ=None):
-    merged = dict(read_env_file(env_path or ROOT / "cinder.env"))
-    merged.update(os.environ if environ is None else environ)
+    merged, _, _ = merge(read_env_file(env_path or ROOT / "cinder.env"), os.environ if environ is None else environ, env_path)
     return Config(
         discord_token=merged.get("DISCORD_TOKEN", ""),
         deepseek_api_key=merged.get("DEEPSEEK_API_KEY", ""),
@@ -128,7 +224,7 @@ def is_number(text):
 
 
 def tidy(values):
-    clean, notes = dict(values), []
+    clean, notes, checked = dict(values), [], rules()
     for name, default in defaults().items():
         if name not in values:
             continue
@@ -137,6 +233,9 @@ def tidy(values):
         if not value:
             if name not in EMPTY_COUNTS:
                 del clean[name]
+        elif name in checked:
+            clean[name] = SWITCH.get(value.lower(), value) if checked[name] == "switch" else value
+            why = broken(checked[name], value)
         elif name in CHOICES:
             clean[name] = value.lower()
             if value.lower() not in CHOICES[name]:
@@ -156,7 +255,10 @@ def tidy(values):
 def apply(env_path=None, environ=None):
     environ = os.environ if environ is None else environ
     in_file = read_env_file(env_path or ROOT / "cinder.env")
-    clean, _ = tidy({**in_file, **environ})
+    env, wrong, _ = merge(in_file, environ, env_path)
+    for line in wrong:
+        print("fix   " + line, file=sys.stderr, flush=True)
+    clean, _ = tidy(env)
     for name in {**defaults(), **in_file}:
         if name not in clean:
             environ.pop(name, None)
@@ -226,8 +328,13 @@ def features(env, gpu):
 def check(env_path=None, environ=None, bot=True, gpu=None):
     path = Path(env_path or ROOT / "cinder.env")
     in_file = read_env_file(path)
-    env, notes = tidy({**in_file, **(os.environ if environ is None else environ)})
-    fixes = list(bot_problems(env)) if bot else []
+    env, wrong, twice = merge(in_file, os.environ if environ is None else environ, env_path)
+    env, notes = tidy(env)
+    notes += twice
+    fixes = (list(bot_problems(env)) if bot else []) + wrong
+    strict = tuple(name + " " for name in rules())
+    fixes += [n.partition(", using the default")[0] for n in notes if n.startswith(strict) and ", using the default" in n]
+    notes = [n for n in notes if not (n.startswith(strict) and ", using the default" in n)]
     if bot and not env.get("OWNER_ID"):
         notes.append("OWNER_ID is empty, so she takes whoever made the Discord app as her owner. Right click your own name in Discord and pick Copy User ID")
     known = defaults()

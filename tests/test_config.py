@@ -129,3 +129,55 @@ def test_command_exit_codes(tmp_path):
     path.write_text(FILLED)
     assert run("--check", "--env", str(path)).returncode == 0
     assert run().returncode == 2
+
+
+def test_toml_sits_under_the_env_file(tmp_path):
+    path = tmp_path / "cinder.env"
+    path.write_text(FILLED + "TOOL_ROUNDS=4\nLLM_TIMEOUT=\n")
+    (tmp_path / "cinder.toml").write_text('[model]\ntool_rounds = 3\nchat_temperature = 0.5\nllm_timeout = 200\n[tools]\ntools_off = ["web", "shell"]\ncinder_memory = false\n')
+    environ = {"CHAT_TEMPERATURE": "0.7"}
+    config.apply(path, environ)
+    assert environ["TOOL_ROUNDS"] == "4"
+    assert environ["CHAT_TEMPERATURE"] == "0.7"
+    assert environ["LLM_TIMEOUT"] == "200"
+    assert environ["TOOLS_OFF"] == "web,shell"
+    assert environ["CINDER_MEMORY"] == "0"
+    ok, text = config.check(path, environ={}, gpu=False)
+    assert ok
+    assert "TOOL_ROUNDS is set in" in text
+
+
+@pytest.mark.parametrize("line, want", [
+    ('discord_token = "x"', "belongs in cinder.env"), ('tool_offs = ["web"]', "did you mean tools_off?"), ("chat_temperature = 9", "between 0 and 2"),
+    ("tool_rounds = 2.5", "whole number"), ('cinder_shell = "nope"', "on or off"), ("bot name = Luna", "isn't written right"), ("[a]\ntool_rounds = 1\n[b]\ntool_rounds = 2", "twice"),
+    ('chat_keep_alive = "soon"', "a time like 30m"),
+])
+def test_toml_mistakes_are_fixes(tmp_path, line, want):
+    (tmp_path / "cinder.toml").write_text(line)
+    ok, text = look(tmp_path, FILLED)
+    assert not ok
+    assert want in text
+
+
+def test_named_toml_has_to_be_there(tmp_path):
+    ok, text = look(tmp_path, FILLED + "CINDER_CONFIG=mine.toml\n")
+    assert not ok
+    assert "mine.toml" in text
+    (tmp_path / "mine.toml").write_text("")
+    assert look(tmp_path, FILLED + "CINDER_CONFIG=mine.toml\n")[0]
+
+
+def test_services_read_the_toml(tmp_path, monkeypatch):
+    (tmp_path / "mine.toml").write_text('whisper_model = "base"\ntts_pitch = 1.3\n')
+    environ = {"CINDER_CONFIG": str(tmp_path / "mine.toml"), "TTS_PITCH": "1.2", "IMAGE_TIMEOUT": ""}
+    settings.add_toml(environ)
+    assert environ == {"CINDER_CONFIG": str(tmp_path / "mine.toml"), "TTS_PITCH": "1.2", "IMAGE_TIMEOUT": "", "WHISPER_MODEL": "base"}
+
+
+def test_starter_is_all_defaults(tmp_path):
+    lines = (ROOT / "cinder.toml.example").read_text().splitlines()
+    text = "\n".join(line[1:] if line.startswith("#") and not line.startswith("# ") else line for line in lines)
+    (tmp_path / "cinder.toml").write_text(text)
+    ok, report = look(tmp_path, FILLED)
+    assert ok, report
+    assert set(config.rules()) <= set(config.defaults())

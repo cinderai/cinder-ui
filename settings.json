@@ -1,0 +1,16 @@
+{
+  "CINDER_CONFIG": "text 400",
+  "CONTEXT_MESSAGES": "int 5..500",
+  "OLLAMA_NUM_CTX": "int 1024..262144",
+  "CHAT_TEMPERATURE": "0..2",
+  "CHAT_TOP_P": "0.05..1",
+  "CHAT_REPEAT_PENALTY": "0.5..2",
+  "CHAT_KEEP_ALIVE": "duration",
+  "TOOL_ROUNDS": "int 1..20",
+  "VRAM_BUDGET_MB": "int 1000..1000000",
+  "REPLY_COOLDOWN": "0..86400",
+  "CINDER_SHELL": "switch",
+  "CINDER_MEMORY": "switch",
+  "TOOLS_OFF": "tools",
+  "TOOLS_ONLY": "tools"
+}

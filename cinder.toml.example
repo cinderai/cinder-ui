@@ -1,0 +1,32 @@
+# How Cinder behaves. Everything in here is optional.
+# A line that starts with # is off and shows the default. Remove the # to change it, then restart her.
+# Tokens, passwords and API keys go in cinder.env, not in here.
+# Every other setting from cinder.env works here too, in lowercase. If a setting is in both files, cinder.env wins.
+# Test it with: ./cinder config check
+# Examples to copy are in docs/CUSTOMIZE.md
+
+[talking]
+# Seconds she stays out of a chat nobody asked her into after her last message there. Pings and replies always get through
+#reply_cooldown = 45
+
+[tools]
+# Things she can never do, as tool names or groups separated by commas. Groups: web, pictures, voice, memory, shell, desktop, games, messaging, profile, avatar, watch, moods, helper, reactions, context
+#tools_off = []
+# The other way around, only these are left and everything else is off. She can always talk
+#tools_only = []
+# Lets her keep notes about people and use them. /cinder forget works either way
+#cinder_memory = true
+
+[model]
+# These are for the chat model. Which model she uses is LOCAL_MODEL in cinder.env
+
+# How random she is, 0 to 2. Lower is calmer
+#chat_temperature = 0.9
+# Newest messages of a channel she looks at for a reply
+#context_messages = 100
+# Most rounds of tools per reply. Fewer is faster on slow machines
+#tool_rounds = 6
+# GPU memory in MB she shares between her models. Set it to the size of your card
+#vram_budget_mb = 16000
+# Context size Ollama loads the chat model with, in tokens. Keep it at CONTEXT_TOKENS or higher. More needs more GPU memory
+#ollama_num_ctx = 8192
